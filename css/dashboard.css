@@ -303,26 +303,143 @@ button { cursor:pointer; }
 .modal-title { font-family:var(--font); font-size:19px; font-weight:800; color:var(--tx); margin-bottom:8px; }
 .modal-sub { font-size:13px; color:var(--tx3); margin-bottom:22px; line-height:1.6; }
 
-/* ── RESPONSIVE ──────────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════════
+   RESPONSIVE – Mobile-First Design System
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Tablet: 960px and below ─────────────────────────────────────── */
 @media (max-width:960px) {
+  /* Sidebar: off-canvas slide */
   .sidebar { transform:translateX(calc(-1 * var(--sw))); }
-  .sidebar.open { transform:translateX(0); }
+  .sidebar.open { transform:translateX(0); box-shadow:8px 0 48px rgba(0,0,0,.7); }
   .overlay.open { display:block; }
   .main { margin-left:0; }
   .topbar-tog { display:flex; }
   .tb-search { display:none; }
-  .stats { grid-template-columns:repeat(2,1fr); }
-  .g2,.g3 { grid-template-columns:1fr; }
+
+  /* Grids collapse to single column */
+  .stats { grid-template-columns:repeat(2,1fr); gap:12px; }
+  .g2,.g3 { grid-template-columns:1fr; gap:14px; }
   .f-grid { grid-template-columns:1fr; }
-  .pt-amounts { grid-template-columns:1fr 1fr; }
-  .prof-hd { flex-wrap:wrap; }
+
+  /* Profile */
+  .prof-hd { flex-wrap:wrap; gap:14px; }
   .prof-badges { margin-left:0; flex-direction:row; flex-wrap:wrap; gap:8px; }
+
+  /* Deposit amounts */
+  .pt-amounts { grid-template-columns:1fr 1fr; }
+
+  /* Plan cards */
+  .plan-grid { grid-template-columns:1fr 1fr !important; }
+
+  /* Crypto options */
+  .crypto-opts { grid-template-columns:repeat(3,1fr); }
+
+  /* Transaction table – hide less important columns */
+  .tbl th:nth-child(3),
+  .tbl td:nth-child(3) { display:none; }
 }
-@media (max-width:540px) {
-  .page-body { padding:16px 14px 60px; }
-  .topbar { padding:0 14px; }
-  .stats { grid-template-columns:1fr; }
-  .crypto-opts { grid-template-columns:repeat(2,1fr); }
+
+/* ── Mobile: 640px and below ─────────────────────────────────────── */
+@media (max-width:640px) {
+  /* Page spacing */
+  .page-body { padding:18px 14px 80px; }
+  .topbar { padding:0 14px; height:56px; }
+  .ph { margin-bottom:18px; }
+  .ph h1 { font-size:18px; }
+
+  /* Stats */
+  .stats { grid-template-columns:1fr 1fr; gap:10px; }
+  .sc { padding:16px 14px; border-radius:var(--r2); }
+  .sc-val { font-size:20px; }
+  .sc-icon { width:36px; height:36px; font-size:14px; margin-bottom:10px; }
+
+  /* Cards */
+  .card { padding:16px; border-radius:var(--r2); }
+
+  /* Grids */
+  .g2,.g3 { gap:12px; }
+
+  /* Plan grid */
+  .plan-grid { grid-template-columns:1fr !important; }
+
+  /* Deposit form */
+  .pt-amounts { grid-template-columns:1fr 1fr; }
+
+  /* Crypto / method selector */
+  .crypto-opts { grid-template-columns:repeat(2,1fr); gap:8px; }
+  .cr-opt { padding:10px 6px; }
+  .cr-opt-name { font-size:11px; }
+  .cr-opt-sym  { font-size:10px; }
+
+  /* Referral */
   .ref-stats { grid-template-columns:1fr 1fr; }
-  .pt-amounts { grid-template-columns:1fr; }
+  .ref-link-row { flex-direction:column; gap:8px; }
+  .ref-link-row input { width:100%; }
+  .ref-link-row button { width:100%; }
+
+  /* KYC document grid inside profile */
+  #kyc-modal-body { grid-template-columns:1fr !important; }
+
+  /* Profile form */
+  .f-grid { grid-template-columns:1fr; }
+  #prof-stats > div { flex-direction:column; gap:4px; align-items:flex-start; }
+
+  /* Tables – horizontal scroll */
+  .tbl-wrap, [style*="overflow-x:auto"] { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .tbl { min-width:460px; }
+  .tbl th,.tbl td { padding:10px 10px; font-size:11.5px; }
+  .tbl th:nth-child(3),
+  .tbl td:nth-child(3) { display:none; }
+
+  /* List items */
+  .li { gap:10px; padding:10px 0; }
+  .li-ico { width:34px; height:34px; font-size:12px; }
+  .li-name { font-size:12px; }
+  .li-val  { font-size:12px; }
+
+  /* Buttons */
+  .btn { padding:11px 18px; font-size:13px; }
+  .btn-action { padding:6px 10px; font-size:11px; }
+
+  /* Topbar right – trim to just icons */
+  .tb-uname { display:none; }
+  .tb-user  { padding:4px 6px; }
+
+  /* Greeting */
+  #ov-greeting { font-size:20px !important; }
+
+  /* Alert/warn boxes */
+  .alert { font-size:12px; padding:10px 12px; }
+
+  /* Step indicator */
+  .steps-ind { gap:6px; }
+  .si-lbl { font-size:9px; }
+  .si-circle { width:26px; height:26px; font-size:11px; }
 }
+
+/* ── Small phones: 400px and below ──────────────────────────────── */
+@media (max-width:400px) {
+  .page-body { padding:14px 10px 80px; }
+  .topbar { padding:0 10px; }
+
+  /* One column stats on tiny screens */
+  .stats { grid-template-columns:1fr; }
+
+  /* Deposit amounts – single column */
+  .pt-amounts { grid-template-columns:1fr; }
+
+  /* Crypto options */
+  .crypto-opts { grid-template-columns:1fr 1fr; }
+
+  /* Cards */
+  .card { padding:14px 12px; }
+
+  /* Sidebar width adjustment */
+  :root { --sw:240px; }
+
+  /* Profile header */
+  .prof-hd { flex-direction:column; align-items:flex-start; }
+  .prof-ava-wrap { width:100%; justify-content:center; display:flex; }
+}
+

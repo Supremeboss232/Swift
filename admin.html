@@ -15,7 +15,40 @@
     .btn-approve { background: var(--g4); color: #fff; }
     .btn-reject { background: var(--g5); color: #fff; }
     .config-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    @media (max-width: 960px) { .config-grid { grid-template-columns: 1fr; } }
+
+    /* ── Admin Mobile Responsive ──────────────────────────── */
+    @media (max-width: 960px) {
+      .config-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .config-grid { grid-template-columns: 1fr; }
+
+      /* Admin table: horizontal scroll on mobile */
+      .tbl-wrap, [style*="overflow-x:auto"] { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+      .tbl { min-width:520px; }
+      .tbl th,.tbl td { padding:9px 8px; font-size:11px; }
+
+      /* Hide less critical columns on small screens */
+      .tbl th:nth-child(3), .tbl td:nth-child(3) { display:none; }
+
+      /* Action buttons: stack vertically */
+      .tbl td:last-child { display:flex; flex-direction:column; gap:5px; align-items:flex-start; }
+
+      /* KYC modal: single column */
+      #kyc-modal-body { grid-template-columns:1fr !important; }
+
+      /* Admin overview stats: 2 columns */
+      .stats { grid-template-columns:1fr 1fr !important; gap:10px; }
+      .sc-val { font-size:18px; }
+
+      /* Card padding */
+      .card { padding:14px; }
+      .page-body { padding:16px 12px 70px; }
+    }
+    @media (max-width: 400px) {
+      .stats { grid-template-columns:1fr !important; }
+      .tbl { min-width:380px; }
+    }
   </style>
 </head>
 <body>

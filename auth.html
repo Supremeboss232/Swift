@@ -81,7 +81,27 @@
     /* Step panels */
     .reg-panel{display:none;}
     .reg-panel.on{display:block;}
-    @media(max-width:520px){.auth-card{padding:28px 18px;} .a-row{grid-template-columns:1fr;}}
+    @media(max-width:640px){
+      .auth-wrap { padding: 90px 14px 40px; align-items:flex-start; }
+      .auth-card  { padding:28px 18px; border-radius:18px; }
+      .a-row { grid-template-columns:1fr; }
+      .auth-title { font-size:22px; }
+      .auth-sub { font-size:12px; }
+      .a-in { font-size:14px; }
+      .steps-ind { gap:4px; }
+      .si-lbl { font-size:9px; }
+      .si-circle { width:26px; height:26px; font-size:11px; }
+      .a-soc { font-size:12px; padding:10px; }
+      .a-socials { flex-direction:column; gap:8px; }
+      .a-tabs { gap:4px; }
+      .a-tab { font-size:13px; padding:10px 14px; }
+      .a-msg { font-size:12px; }
+    }
+    @media(max-width:400px){
+      .auth-card { padding:22px 14px; }
+      .auth-title { font-size:19px; }
+      .a-in { padding:11px 11px 11px 34px; }
+    }
   </style>
 </head>
 <body>
