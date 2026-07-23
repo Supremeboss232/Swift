@@ -428,6 +428,9 @@ function nav(id) {
     document.getElementById('sec-'+s).classList.toggle('on', s===id);
     document.querySelector(`.sb-item[data-sec="${s}"]`)?.classList.toggle('active', s===id);
   });
+  document.querySelectorAll('.mob-dock-item').forEach(b => {
+    b.classList.toggle('active', b.dataset.sec === id);
+  });
   document.getElementById('topbarTitle').textContent = TITLES[id] || id;
   currentSec = id;
   closeSidebar();
@@ -1210,9 +1213,32 @@ function cryptoColor(k) {
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
 // ═══════════════════════════════════════════════════════════════
-// BOOT
-// ═══════════════════════════════════════════════════════════════
 init();
 </script>
+
+<!-- MOBILE BOTTOM APP DOCK -->
+<nav class="mob-dock" id="mobDock">
+  <button class="mob-dock-item active" data-sec="overview" onclick="nav('overview')">
+    <i class="fa fa-house"></i>
+    <span>Home</span>
+  </button>
+  <button class="mob-dock-item" data-sec="invest" onclick="nav('invest')">
+    <i class="fa fa-chart-line"></i>
+    <span>Invest</span>
+  </button>
+  <button class="mob-dock-item" data-sec="deposit" onclick="nav('deposit')">
+    <i class="fa fa-circle-arrow-down" style="color:var(--green);"></i>
+    <span>Deposit</span>
+  </button>
+  <button class="mob-dock-item" data-sec="withdraw" onclick="nav('withdraw')">
+    <i class="fa fa-circle-arrow-up" style="color:var(--cyan);"></i>
+    <span>Withdraw</span>
+  </button>
+  <button class="mob-dock-item" data-sec="profile" onclick="nav('profile')">
+    <i class="fa fa-user"></i>
+    <span>Profile</span>
+  </button>
+</nav>
+
 </body>
 </html>

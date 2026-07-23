@@ -443,3 +443,45 @@ button { cursor:pointer; }
   .prof-ava-wrap { width:100%; justify-content:center; display:flex; }
 }
 
+/* ── MOBILE BOTTOM NAVIGATION DOCK ────────────────────────────────── */
+.mob-dock {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 64px;
+  background: rgba(4, 5, 26, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  z-index: 990;
+  padding: 4px 6px;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+}
+.mob-dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  color: var(--tx3);
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 600;
+  transition: var(--t);
+  flex: 1;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.mob-dock-item i { font-size: 17px; transition: var(--t); }
+.mob-dock-item.active { color: var(--cyan); }
+.mob-dock-item.active i { transform: translateY(-2px); color: var(--cyan); }
+
+@media (max-width: 960px) {
+  .mob-dock { display: flex; }
+}
+
+
