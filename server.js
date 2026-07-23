@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const { Client } = require('pg');
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 const DB_CONNECTION_STRING = "postgres://postgres.pgvijjpqbpekdwdwhymn:K7Pf7Jl0LUqTcXu7@aws-0-us-east-1.pooler.supabase.com:6543/postgres";
 
 const MIME_TYPES = {
