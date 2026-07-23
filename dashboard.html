@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – SwiftJS</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <img src="swiftjs_logo.png" alt="SwiftJS">
+    <div class="sb-logo-text">Swift<span>JS</span></div>
+  </div>
+  <div class="sb-user" id="sbUser">
+    <div class="sb-ava" id="sbAva">?</div>
+    <div><div class="sb-u-name" id="sbName">Loading...</div><div class="sb-u-plan" id="sbPlan">–</div></div>
+    <div class="sb-dot"></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-sec-lbl">Main</div>
+    <button class="sb-item active" data-sec="overview"><span class="sb-item-icon"><i class="fa fa-gauge-high"></i></span> Overview</button>
+    <button class="sb-item" data-sec="invest"><span class="sb-item-icon"><i class="fa fa-chart-line"></i></span> Invest</button>
+    <button class="sb-item" data-sec="deposit"><span class="sb-item-icon"><i class="fa fa-wallet"></i></span> Deposit</button>
+    <button class="sb-item" data-sec="withdraw"><span class="sb-item-icon"><i class="fa fa-money-bill-wave"></i></span> Withdraw</button>
+    <button class="sb-item" data-sec="history"><span class="sb-item-icon"><i class="fa fa-clock-rotate-left"></i></span> History <span class="sb-badge" id="sb-hist-badge" style="display:none;">0</span></button>
+
+    <div class="sb-sec-lbl">Account</div>
+    <button class="sb-item" data-sec="referral"><span class="sb-item-icon"><i class="fa fa-users"></i></span> Referral</button>
+    <button class="sb-item" data-sec="notifications"><span class="sb-item-icon"><i class="fa fa-bell"></i></span> Notifications <span class="sb-badge" id="sb-notif-badge" style="display:none;">0</span></button>
+    <button class="sb-item" data-sec="profile"><span class="sb-item-icon"><i class="fa fa-user-circle"></i></span> Profile</button>
+    <button class="sb-item" data-sec="settings"><span class="sb-item-icon"><i class="fa fa-gear"></i></span> Settings</button>
+
+    <div class="sb-sec-lbl">Help</div>
+    <button class="sb-item" onclick="window.open('faq.html','_blank')"><span class="sb-item-icon"><i class="fa fa-circle-question"></i></span> FAQ</button>
+    <button class="sb-item sb-danger" onclick="Auth.logout()"><span class="sb-item-icon"><i class="fa fa-right-from-bracket"></i></span> Sign Out</button>
+  </nav>
+  <div class="sb-bottom">
+    <div class="sb-help">
+      <p>Need help with your account?</p>
+      <a href="mailto:support@swiftjs.io">Contact Support</a>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <button class="topbar-tog" id="togBtn"><i class="fa fa-bars"></i></button>
+    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    <div class="topbar-right">
+      <div class="tb-search"><i class="fa fa-search"></i><input type="text" placeholder="Search transactions..."></div>
+      <div class="tb-icon" onclick="nav('notifications')">
+        <i class="fa fa-bell"></i>
+        <span class="notif-dot" id="notifDot" style="display:none;"></span>
+      </div>
+      <div class="tb-user" onclick="nav('profile')">
+        <div class="tb-ava" id="tbAva">?</div>
+        <span class="tb-uname" id="tbName">...</span>
+        <i class="fa fa-chevron-down" style="font-size:10px;color:var(--tx3);"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-body">
+
+    <!-- ===== OVERVIEW ===== -->
+    <section class="sec on" id="sec-overview">
+      <div class="ph">
+        <h1 id="ov-greeting">Good morning 👋</h1>
+        <p id="ov-date">Loading...</p>
+      </div>
+      <div class="stats" id="ov-stats">
+        <div class="sc blue"><div class="sc-icon"><i class="fa fa-wallet"></i></div><div class="sc-lbl">Total Balance</div><div class="sc-val" id="ov-balance">$0.00</div><div class="sc-chg up"><i class="fa fa-arrow-trend-up"></i> <span id="ov-bal-chg">Updating...</span></div></div>
+        <div class="sc green"><div class="sc-icon"><i class="fa fa-coins"></i></div><div class="sc-lbl">Total Profit</div><div class="sc-val" id="ov-profit">$0.00</div><div class="sc-chg up"><i class="fa fa-arrow-trend-up"></i> <span id="ov-pft-chg">All time</span></div></div>
+        <div class="sc gold"><div class="sc-icon"><i class="fa fa-chart-bar"></i></div><div class="sc-lbl">Invested</div><div class="sc-val" id="ov-invested">$0.00</div><div class="sc-chg" id="ov-inv-chg"><i class="fa fa-clock"></i> <span>No active plan</span></div></div>
+        <div class="sc purple"><div class="sc-icon"><i class="fa fa-users"></i></div><div class="sc-lbl">Referral Earnings</div><div class="sc-val" id="ov-ref">$0.00</div><div class="sc-chg up"><i class="fa fa-gift"></i> <span id="ov-ref-chg">Earn 5% per referral</span></div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><div class="card-ttl">Portfolio Growth</div><div class="card-act">30 days</div></div>
+          <canvas class="chart-canvas" id="growthChart"></canvas>
+          <div style="display:flex;gap:14px;margin-top:12px;">
+            <div style="font-size:11px;color:var(--tx3);"><span style="color:var(--cyan);">●</span> Portfolio value</div>
+          </div>
+        </div>
+        <div id="ov-plan-card"><!-- Rendered --></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><div class="card-ttl">Recent Activity</div><div class="card-act" onclick="nav('history')">See all</div></div>
+          <div id="ov-recent"><!-- Rendered --></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <div class="card-ttl" style="margin-bottom:12px;">Quick Actions</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="btn btn-p" onclick="nav('deposit')" style="padding:10px;font-size:12px;"><i class="fa fa-wallet"></i> Deposit</button>
+              <button class="btn btn-s" onclick="nav('withdraw')" style="padding:10px;font-size:12px;"><i class="fa fa-money-bill-wave"></i> Withdraw</button>
+              <button class="btn btn-s" onclick="nav('invest')" style="padding:10px;font-size:12px;"><i class="fa fa-chart-line"></i> Invest</button>
+              <button class="btn btn-s" onclick="nav('referral')" style="padding:10px;font-size:12px;"><i class="fa fa-users"></i> Refer</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-ttl" style="margin-bottom:8px;">Next Profit Payout</div>
+            <div style="font-family:var(--font);font-size:32px;font-weight:900;color:var(--green);margin-bottom:4px;" id="ov-nextPayout">$0.00</div>
+            <div style="font-size:11px;color:var(--tx3);margin-bottom:12px;">Estimated daily earnings from active plans</div>
+            <div style="font-size:12px;color:var(--tx2);">Next credit in <strong style="color:var(--cyan);" id="ov-countdown">--:--:--</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INVEST ===== -->
+    <section class="sec" id="sec-invest">
+      <div class="ph"><h1>Invest</h1><p>Choose a plan and activate it with a deposit.</p></div>
+      <div class="alert alert-info"><i class="fa fa-circle-info"></i> Plans activate immediately after deposit confirmation. Daily profits are credited to your wallet balance in real-time.</div>
+      <div id="invest-active-plans" style="margin-bottom:18px;"><!-- active plans --></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;" id="invest-plan-cards"><!-- Rendered --></div>
+    </section>
+
+    <!-- ===== DEPOSIT ===== -->
+    <section class="sec" id="sec-deposit">
+      <div class="ph"><h1>Deposit Funds</h1><p>Fund your account and activate an investment plan.</p></div>
+      <div class="alert alert-info"><i class="fa fa-circle-info"></i> Deposits are confirmed automatically. Minimum deposit: <strong>$200</strong>. Your plan activates within minutes of confirmation.</div>
+      <div class="g2">
+        <div class="card">
+          <div class="f-sec-ttl"><i class="fa fa-layer-group" style="color:var(--cyan);margin-right:7px;"></i>1. Select Plan</div>
+          <div class="crypto-opts" id="dep-plans" style="grid-template-columns:1fr;"><!-- Rendered --></div>
+          <div class="f-sec-ttl" style="margin-top:6px;"><i class="fa fa-coins" style="color:var(--cyan);margin-right:7px;"></i>2. Select Cryptocurrency</div>
+          <div class="crypto-opts" id="dep-cryptos"><!-- Rendered --></div>
+          <div class="f-sec-ttl"><i class="fa fa-dollar-sign" style="color:var(--cyan);margin-right:7px;"></i>3. Amount (USD)</div>
+          <div class="f-g">
+            <div class="f-wrap"><i class="f-ico fa fa-dollar-sign"></i><input class="f-in" type="number" id="dep-amount" value="500" min="200" oninput="updateDepSummary()"></div>
+          </div>
+          <!-- Summary -->
+          <div style="background:rgba(0,198,255,.06);border:1px solid var(--border2);border-radius:var(--r2);padding:14px;margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:7px;"><span style="font-size:12px;color:var(--tx3);">Daily Profit</span><span style="font-family:var(--font);font-weight:700;color:var(--green);" id="dep-daily">$0.00</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:7px;"><span style="font-size:12px;color:var(--tx3);">Duration</span><span style="font-family:var(--font);font-weight:700;" id="dep-dur">—</span></div>
+            <div style="border-top:1px solid var(--border);padding-top:9px;display:flex;justify-content:space-between;"><span style="font-size:12px;color:var(--tx3);">Total at Maturity</span><span style="font-family:var(--font);font-size:17px;font-weight:800;color:var(--gold);" id="dep-total">$0.00</span></div>
+          </div>
+          <button class="btn btn-p full" id="dep-proceed-btn" onclick="showDepAddress()"><i class="fa fa-arrow-right"></i> Proceed to Payment</button>
+        </div>
+        <div class="card" id="dep-addr-panel">
+          <div class="f-sec-ttl"><i class="fa fa-wallet" style="color:var(--cyan);margin-right:7px;"></i>Send Payment</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+            <div style="font-size:12px;color:var(--tx3);">Network:</div>
+            <span style="background:rgba(0,198,255,.1);border:1px solid var(--border2);color:var(--cyan);font-family:var(--font);font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;" id="dep-net-label">BTC</span>
+          </div>
+          <div class="addr-box">
+            <div class="addr-qr"><i class="fa fa-qrcode"></i></div>
+            <div>
+              <div style="font-size:10px;color:var(--tx3);margin-bottom:5px;">Wallet Address</div>
+              <div class="addr-txt" id="dep-addr">—</div>
+            </div>
+          </div>
+          <button class="btn btn-s full" style="margin-bottom:12px;" onclick="copyAddr()"><i class="fa fa-copy"></i> Copy Address</button>
+          <div class="alert alert-warn" style="margin-bottom:14px;"><i class="fa fa-triangle-exclamation"></i> Send ONLY <strong id="dep-warn-sym">BTC</strong> to this address. Wrong currency = permanent loss.</div>
+          <div class="f-sec-ttl">Confirm Your Transfer</div>
+          <div class="f-g">
+            <label class="f-lbl">Transaction Hash (TXID)</label>
+            <div class="f-wrap"><input class="f-in no-ico" type="text" id="dep-txid" placeholder="Paste transaction ID after sending"></div>
+          </div>
+          <button class="btn btn-p full" onclick="confirmDeposit()"><i class="fa fa-check"></i> I Have Sent the Payment</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WITHDRAW ===== -->
+    <section class="sec" id="sec-withdraw">
+      <div class="ph"><h1>Withdraw Funds</h1><p>Send your earnings to your crypto wallet or bank account.</p></div>
+      <div class="g2">
+        <div>
+          <div class="stats" style="grid-template-columns:1fr 1fr;margin-bottom:16px;">
+            <div class="sc green" style="padding:16px;"><div class="sc-lbl">Available Balance</div><div class="sc-val" id="wd-available" style="font-size:20px;">$0.00</div></div>
+            <div class="sc blue" style="padding:16px;"><div class="sc-lbl">Pending</div><div class="sc-val" style="font-size:20px;">$0.00</div></div>
+          </div>
+          <div class="card" id="wd-request-card" style="position:relative;">
+            <div class="f-sec-ttl">Withdrawal Request</div>
+            <div class="alert alert-warn" style="margin-bottom:16px;"><i class="fa fa-triangle-exclamation"></i> Minimum: <strong>$50</strong> · 1% processing fee · Crypto: within 1 hour</div>
+            <div class="f-g">
+              <label class="f-lbl">Method</label>
+              <div class="crypto-opts" style="grid-template-columns:repeat(3,1fr);" id="wd-methods"><!-- Rendered --></div>
+            </div>
+            <div class="f-g">
+              <label class="f-lbl">Amount (USD)</label>
+              <div class="f-wrap"><i class="f-ico fa fa-dollar-sign"></i><input class="f-in" type="number" id="wd-amount" placeholder="Enter amount" min="50" oninput="updateWDCalc()"></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:4px;">
+                <span style="color:var(--tx3);">Fee (1%): <strong id="wd-fee" style="color:var(--orange);">$0.00</strong></span>
+                <span style="color:var(--tx3);">You receive: <strong id="wd-net" style="color:var(--green);">$0.00</strong></span>
+              </div>
+            </div>
+            <div class="f-g">
+              <label class="f-lbl">Wallet / Bank Address</label>
+              <div class="f-wrap"><input class="f-in no-ico" type="text" id="wd-addr" placeholder="Enter receiving address"></div>
+            </div>
+            <div class="f-g">
+              <label class="f-lbl">Security PIN <span style="color:var(--tx3);font-size:10px;">(Set in Settings)</span></label>
+              <div class="f-wrap"><i class="f-ico fa fa-lock"></i><input class="f-in" type="password" id="wd-pin" placeholder="••••••" maxlength="6"></div>
+            </div>
+            <button class="btn btn-p full" onclick="doWithdrawal()"><i class="fa fa-paper-plane"></i> Submit Withdrawal</button>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-hd"><div class="card-ttl">Withdrawal History</div></div>
+            <div id="wd-history"><!-- Rendered --></div>
+          </div>
+          <div class="card">
+            <div class="card-ttl" style="margin-bottom:12px;">Policy</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;">
+              <li style="display:flex;gap:9px;font-size:12px;color:var(--tx2);"><i class="fa fa-check" style="color:var(--green);margin-top:2px;flex-shrink:0;"></i> Minimum withdrawal $50</li>
+              <li style="display:flex;gap:9px;font-size:12px;color:var(--tx2);"><i class="fa fa-check" style="color:var(--green);margin-top:2px;flex-shrink:0;"></i> 1% processing fee per request</li>
+              <li style="display:flex;gap:9px;font-size:12px;color:var(--tx2);"><i class="fa fa-check" style="color:var(--green);margin-top:2px;flex-shrink:0;"></i> Crypto: within 1 hour</li>
+              <li style="display:flex;gap:9px;font-size:12px;color:var(--tx2);"><i class="fa fa-check" style="color:var(--green);margin-top:2px;flex-shrink:0;"></i> Bank wire: 3–5 business days</li>
+              <li style="display:flex;gap:9px;font-size:12px;color:var(--tx2);"><i class="fa fa-shield-alt" style="color:var(--cyan);margin-top:2px;flex-shrink:0;"></i> PIN required for security</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HISTORY ===== -->
+    <section class="sec" id="sec-history">
+      <div class="ph"><h1>Transaction History</h1><p>Complete record of all your account activity.</p></div>
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <div class="f-wrap" style="flex:1;min-width:160px;"><i class="f-ico fa fa-search"></i><input class="f-in" type="text" id="hist-search" placeholder="Search..." oninput="renderHistory()" style="width:100%;"></div>
+          <div class="f-wrap no-ico" style="min-width:130px;"><select class="f-in no-ico" id="hist-filter" onchange="renderHistory()"><option value="">All Types</option><option value="deposit">Deposits</option><option value="profit">Profits</option><option value="withdrawal">Withdrawals</option><option value="bonus">Bonuses</option></select></div>
+          <button class="btn btn-s" style="padding:10px 14px;font-size:12px;" onclick="exportCSV()"><i class="fa fa-download"></i> Export</button>
+        </div>
+      </div>
+      <div class="card">
+        <div style="overflow-x:auto;">
+          <table class="tbl" id="hist-table">
+            <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="hist-tbody"><!-- Rendered --></tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <span style="font-size:12px;color:var(--tx3);" id="hist-count">0 transactions</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-s" id="hist-prev" style="padding:7px 14px;font-size:12px;" onclick="histPage(-1)">← Prev</button>
+            <button class="btn btn-s" id="hist-next" style="padding:7px 14px;font-size:12px;" onclick="histPage(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REFERRAL ===== -->
+    <section class="sec" id="sec-referral">
+      <div class="ph"><h1>Referral Programme</h1><p>Earn 5% commission on every deposit from your referrals.</p></div>
+      <div class="ref-card" style="margin-bottom:16px;">
+        <div style="font-size:40px;margin-bottom:10px;">🎁</div>
+        <h3>Invite Friends & Earn Together</h3>
+        <p>Share your unique link. Every person who signs up and deposits using your link earns you <strong style="color:var(--gold);">5% commission</strong> instantly.</p>
+        <div class="ref-link-row">
+          <input type="text" id="ref-link-inp" readonly>
+          <button class="btn btn-p" onclick="copyRef()" style="white-space:nowrap;"><i class="fa fa-copy"></i> Copy</button>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
+          <button class="btn btn-s" style="font-size:12px;padding:8px 14px;" onclick="shareRef('telegram')"><i class="fab fa-telegram" style="color:#2ca5e0;"></i> Telegram</button>
+          <button class="btn btn-s" style="font-size:12px;padding:8px 14px;" onclick="shareRef('whatsapp')"><i class="fab fa-whatsapp" style="color:#25d366;"></i> WhatsApp</button>
+          <button class="btn btn-s" style="font-size:12px;padding:8px 14px;" onclick="shareRef('twitter')"><i class="fab fa-twitter" style="color:#1da1f2;"></i> X / Twitter</button>
+        </div>
+        <div class="ref-stats" id="ref-stats"><!-- Rendered --></div>
+      </div>
+      <div class="card">
+        <div class="card-ttl" style="margin-bottom:14px;">Your Referrals</div>
+        <div id="ref-table-wrap"><!-- Rendered --></div>
+      </div>
+    </section>
+
+    <!-- ===== NOTIFICATIONS ===== -->
+    <section class="sec" id="sec-notifications">
+      <div class="ph"><h1>Notifications</h1><p>Stay updated on your account activity.</p></div>
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-ttl">All Notifications</div>
+          <div class="card-act" onclick="markAllRead()">Mark all as read</div>
+        </div>
+        <div id="notif-list" style="padding-left:8px;"><!-- Rendered --></div>
+      </div>
+    </section>
+
+    <!-- ===== PROFILE ===== -->
+    <section class="sec" id="sec-profile">
+      <div class="ph"><h1>Profile</h1><p>View and edit your personal information.</p></div>
+      <div class="prof-hd" id="prof-hd"><!-- Rendered --></div>
+      <div class="g2">
+        <div class="card">
+          <div class="f-sec-ttl"><i class="fa fa-user" style="color:var(--cyan);margin-right:7px;"></i>Personal Information</div>
+          <div class="f-grid">
+            <div class="f-g"><label class="f-lbl">First Name</label><div class="f-wrap no-ico"><input class="f-in no-ico" type="text" id="prof-fn"></div></div>
+            <div class="f-g"><label class="f-lbl">Last Name</label><div class="f-wrap no-ico"><input class="f-in no-ico" type="text" id="prof-ln"></div></div>
+            <div class="f-g f-full"><label class="f-lbl">Email</label><div class="f-wrap"><i class="f-ico fa fa-envelope"></i><input class="f-in" type="email" id="prof-email"></div></div>
+            <div class="f-g f-full"><label class="f-lbl">Phone</label><div class="f-wrap"><i class="f-ico fa fa-phone"></i><input class="f-in" type="tel" id="prof-phone"></div></div>
+            <div class="f-g f-full"><label class="f-lbl">Country</label><div class="f-wrap">
+              <i class="f-ico fa fa-globe"></i>
+              <select class="f-in" id="prof-country">
+                <option>United Kingdom</option><option>United States</option><option>Canada</option><option>Australia</option><option>Germany</option><option>France</option><option>South Africa</option><option>Kenya</option><option>Nigeria</option><option>Ghana</option><option>United Arab Emirates</option><option>Singapore</option><option>India</option><option>Netherlands</option><option>Sweden</option><option>Switzerland</option><option>Other</option>
+              </select>
+            </div></div>
+          </div>
+          <button class="btn btn-p" onclick="saveProfile()"><i class="fa fa-save"></i> Save Changes</button>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:16px;" id="prof-kyc-container">
+            <!-- Rendered dynamically -->
+          </div>
+          <div class="card">
+            <div class="f-sec-ttl"><i class="fa fa-chart-simple" style="color:var(--cyan);margin-right:7px;"></i>Account Statistics</div>
+            <div style="display:flex;flex-direction:column;gap:10px;" id="prof-stats"><!-- Rendered --></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SETTINGS ===== -->
+    <section class="sec" id="sec-settings">
+      <div class="ph"><h1>Settings</h1><p>Manage your security and account preferences.</p></div>
+      <div class="g2">
+        <div class="card">
+          <div class="f-sec-ttl"><i class="fa fa-lock" style="color:var(--cyan);margin-right:7px;"></i>Change Password</div>
+          <div class="f-g"><label class="f-lbl">Current Password</label><div class="f-wrap"><i class="f-ico fa fa-lock"></i><input class="f-in" type="password" id="s-cpw" placeholder="Enter current password"></div></div>
+          <div class="f-g"><label class="f-lbl">New Password</label><div class="f-wrap"><i class="f-ico fa fa-lock"></i><input class="f-in" type="password" id="s-npw" placeholder="Min 8 characters"></div></div>
+          <div class="f-g"><label class="f-lbl">Confirm New Password</label><div class="f-wrap"><i class="f-ico fa fa-lock"></i><input class="f-in" type="password" id="s-cpw2" placeholder="Re-enter new password"></div></div>
+          <button class="btn btn-p" onclick="changePassword()"><i class="fa fa-shield-halved"></i> Update Password</button>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="f-sec-ttl"><i class="fa fa-key" style="color:var(--cyan);margin-right:7px;"></i>Withdrawal PIN</div>
+            <p style="font-size:12px;color:var(--tx3);margin-bottom:14px;line-height:1.6;">Your PIN is required to authorise all withdrawal requests. Set a 4–6 digit PIN.</p>
+            <div class="f-g"><label class="f-lbl">New PIN (4–6 digits)</label><div class="f-wrap"><i class="f-ico fa fa-key"></i><input class="f-in" type="password" id="s-pin" placeholder="••••••" maxlength="6" inputmode="numeric" pattern="[0-9]*"></div></div>
+            <div class="f-g"><label class="f-lbl">Confirm PIN</label><div class="f-wrap"><i class="f-ico fa fa-key"></i><input class="f-in" type="password" id="s-pin2" placeholder="••••••" maxlength="6" inputmode="numeric"></div></div>
+            <button class="btn btn-p" onclick="savePin()"><i class="fa fa-key"></i> Set PIN</button>
+          </div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="f-sec-ttl"><i class="fa fa-shield-alt" style="color:var(--cyan);margin-right:7px;"></i>Two-Factor Authentication</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);">
+              <div><div style="font-family:var(--font);font-size:13px;font-weight:600;">2FA Status</div><div style="font-size:11px;color:var(--tx3);margin-top:2px;" id="twofa-status">Disabled</div></div>
+              <button class="btn btn-p" id="twofa-btn" style="padding:8px 16px;font-size:12px;" onclick="toggle2FA()">Enable 2FA</button>
+            </div>
+          </div>
+          <div class="card" style="border-color:rgba(255,82,82,.2);background:rgba(255,82,82,.03);">
+            <div class="f-sec-ttl" style="color:var(--red);border-color:rgba(255,82,82,.2);"><i class="fa fa-triangle-exclamation" style="margin-right:7px;"></i>Danger Zone</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+              <div><div style="font-family:var(--font);font-size:13px;font-weight:600;">Deactivate Account</div><div style="font-size:12px;color:var(--tx3);margin-top:3px;">Permanently suspend all activity.</div></div>
+              <button class="btn btn-d" style="padding:9px 16px;font-size:12px;" onclick="Utils.toast('Contact support to deactivate your account.','error')"><i class="fa fa-trash"></i> Deactivate</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /page-body -->
+</div><!-- /main -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="t-icon" id="t-icon"></span><span class="t-msg" id="t-msg"></span></div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal" id="confirmModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('confirmModal')"><i class="fa fa-xmark"></i></button>
+    <div class="modal-title" id="confirmTitle">Confirm Action</div>
+    <div class="modal-sub" id="confirmMsg">Are you sure?</div>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <button class="btn btn-s" style="flex:1;" onclick="closeModal('confirmModal')">Cancel</button>
+      <button class="btn btn-p" style="flex:1;" id="confirmOK">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script>
+"use strict";
+
+// ═══════════════════════════════════════════════════════════════
+// INIT & GUARDS
+// ═══════════════════════════════════════════════════════════════
+let USER;
+let WALLET;
+
+async function init() {
+  const session = await DB.getSession();
+  if (!session) { window.location.href = 'auth.html'; return; }
+  
+  USER = await DB.getUserById(session.user.id);
+  if (!USER) { window.location.href = 'auth.html'; return; }
+  
+  if (USER.role === 'admin') {
+    window.location.href = 'admin.html';
+    return;
+  }
+  
+  await Engine.syncProfits(USER.id);
+  WALLET = await DB.getWallet(USER.id);
+
+  // Initialize UI elements
+  initUI();
+  await renderOverview();
+}
+
+// Update wallet from database each access
+async function refreshData() {
+  await Engine.syncProfits(USER.id);
+  USER   = await DB.getUserById(USER.id);
+  WALLET = await DB.getWallet(USER.id);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+const SECTIONS = ['overview','invest','deposit','withdraw','history','referral','notifications','profile','settings'];
+const TITLES   = { overview:'Dashboard', invest:'Invest', deposit:'Deposit Funds', withdraw:'Withdraw', history:'Transaction History', referral:'Referral Programme', notifications:'Notifications', profile:'Profile', settings:'Settings' };
+let currentSec = 'overview';
+
+function nav(id) {
+  SECTIONS.forEach(s => {
+    document.getElementById('sec-'+s).classList.toggle('on', s===id);
+    document.querySelector(`.sb-item[data-sec="${s}"]`)?.classList.toggle('active', s===id);
+  });
+  document.getElementById('topbarTitle').textContent = TITLES[id] || id;
+  currentSec = id;
+  closeSidebar();
+  window.scrollTo({top:0,behavior:'smooth'});
+  renderSection(id);
+}
+
+async function renderSection(id) {
+  await refreshData();
+  switch(id) {
+    case 'overview':      await renderOverview(); break;
+    case 'invest':        await renderInvest(); break;
+    case 'deposit':       await renderDeposit(); break;
+    case 'withdraw':      await renderWithdraw(); break;
+    case 'history':       await renderHistory(); break;
+    case 'referral':      await renderReferral(); break;
+    case 'notifications': await renderNotifications(); break;
+    case 'profile':       await renderProfile(); break;
+    case 'settings':      await renderSettings(); break;
+  }
+}
+
+document.querySelectorAll('.sb-item[data-sec]').forEach(btn => {
+  btn.addEventListener('click', () => nav(btn.dataset.sec));
+});
+
+// ═══════════════════════════════════════════════════════════════
+// SIDEBAR / TOPBAR
+// ═══════════════════════════════════════════════════════════════
+document.getElementById('togBtn').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+});
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+// ─ Set user info in sidebar/topbar ─
+async function initUI() {
+  const displayName = (USER.firstName && USER.firstName !== 'User') ? USER.firstName : (USER.email ? USER.email.split('@')[0] : USER.id.substring(0, 8));
+  const init = displayName[0].toUpperCase();
+  ['sbAva','tbAva'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=init; });
+  document.getElementById('sbName').textContent = (USER.firstName && USER.firstName !== 'User') ? `${USER.firstName} ${USER.lastName}` : (USER.email || 'Investor');
+  document.getElementById('tbName').textContent = displayName;
+
+  const invs = (await DB.getInvestments(USER.id)).filter(i=>i.status==='active');
+  document.getElementById('sbPlan').textContent = invs.length ? `${PLANS[invs[0].plan].name} Plan` : 'No Active Plan';
+
+  await updateBadges();
+}
+
+async function updateBadges() {
+  const unread = await Engine.getUnreadCount(USER.id);
+  const notifBadge = document.getElementById('sb-notif-badge');
+  const notifDot   = document.getElementById('notifDot');
+  notifBadge.textContent = unread;
+  notifBadge.style.display = unread > 0 ? 'inline' : 'none';
+  notifDot.style.display   = unread > 0 ? 'block' : 'none';
+
+  const txCount = (await DB.getTransactions(USER.id)).length;
+  const histBadge = document.getElementById('sb-hist-badge');
+  if (txCount > 0) { histBadge.textContent = txCount; histBadge.style.display = 'inline'; }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// OVERVIEW
+// ═══════════════════════════════════════════════════════════════
+async function renderOverview() {
+  const now   = new Date();
+  const hours = now.getHours();
+  const greet = hours<12 ? 'Good morning' : hours<18 ? 'Good afternoon' : 'Good evening';
+  const displayName = (USER.firstName && USER.firstName !== 'User') ? USER.firstName : (USER.email ? USER.email.split('@')[0] : USER.id.substring(0, 8));
+  document.getElementById('ov-greeting').textContent = `${greet}, ${displayName} 👋`;
+  document.getElementById('ov-date').textContent = now.toLocaleDateString('en-GB', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  document.getElementById('ov-balance').textContent  = Utils.formatMoney(WALLET.balance);
+  document.getElementById('ov-profit').textContent   = Utils.formatMoney(WALLET.totalProfit);
+  document.getElementById('ov-ref').textContent      = Utils.formatMoney(WALLET.referralEarnings);
+  document.getElementById('ov-bal-chg').textContent  = `Deposited: ${Utils.formatMoney(WALLET.totalDeposited)}`;
+
+  const actInvs = (await DB.getInvestments(USER.id)).filter(i=>i.status==='active');
+  const totalInvested = actInvs.reduce((s,i)=>s+i.amount,0);
+  document.getElementById('ov-invested').textContent = Utils.formatMoney(totalInvested);
+  const invChg = document.getElementById('ov-inv-chg');
+  if (actInvs.length) {
+    invChg.className='sc-chg up';
+    invChg.innerHTML=`<i class="fa fa-clock"></i> <span>${actInvs.length} active plan(s)</span>`;
+  }
+
+  const dailyEarnings = actInvs.reduce((s,i)=>s+i.dailyProfit,0);
+  document.getElementById('ov-nextPayout').textContent = Utils.formatMoney(dailyEarnings);
+
+  // Active plan card
+  const planCard = document.getElementById('ov-plan-card');
+  if (actInvs.length) {
+    const inv = actInvs[0];
+    const profit = Engine.calcProfit(inv);
+    const prog   = Utils.progressPercent(inv.startDate, inv.endDate);
+    const dr     = Utils.daysRemaining(inv.endDate);
+    planCard.innerHTML = `
+      <div class="card">
+        <div class="card-hd"><div class="card-ttl">Active Plan</div><div class="card-act" onclick="nav('invest')">Details</div></div>
+        <div class="plan-track">
+          <div class="pt-top">
+            <div><div class="pt-badge">${inv.planName} Plan</div><div class="pt-name">${inv.days}-Day Investment</div>
+            <div class="pt-meta">Started ${Utils.formatDate(inv.startDate)} · Ends ${Utils.formatDate(inv.endDate)}</div></div>
+            <div style="text-align:right;"><div style="font-family:var(--font);font-size:22px;font-weight:900;color:var(--green);">${(inv.dailyRate*100).toFixed(0)}%</div><div style="font-size:10px;color:var(--tx3);">Daily ROI</div></div>
+          </div>
+          <div class="pt-amounts">
+            <div class="pt-amt"><div class="pt-amt-val" style="color:var(--cyan);">${Utils.formatMoney(inv.amount)}</div><div class="pt-amt-lbl">Invested</div></div>
+            <div class="pt-amt"><div class="pt-amt-val" style="color:var(--green);">${Utils.formatMoney(profit)}</div><div class="pt-amt-lbl">Earned</div></div>
+            <div class="pt-amt"><div class="pt-amt-val" style="color:var(--gold);">${Utils.formatMoney(inv.totalReturn)}</div><div class="pt-amt-lbl">At Maturity</div></div>
+          </div>
+          <div class="pt-prog-row"><span>Progress</span><span>${prog.toFixed(1)}% · ${dr} day${dr!==1?'s':''} remaining</span></div>
+          <div class="prog-bg"><div class="prog-fill" style="width:${prog}%;"></div></div>
+        </div>
+      </div>`;
+  } else {
+    planCard.innerHTML = `
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:200px;">
+        <div class="empty-state">
+          <div class="es-icon">📈</div>
+          <h3>No Active Plan</h3>
+          <p>You don't have an active investment plan yet. Start with as little as $200.</p>
+          <button class="btn btn-p" onclick="nav('invest')"><i class="fa fa-rocket"></i> Start Investing</button>
+        </div>
+      </div>`;
+  }
+
+  // Recent activity
+  const txs = (await DB.getTransactions(USER.id)).slice(0,5);
+  const recentEl = document.getElementById('ov-recent');
+  if (txs.length === 0) {
+    recentEl.innerHTML = `<div class="empty-state" style="padding:24px 10px;"><div class="es-icon" style="font-size:30px;">💳</div><h3 style="font-size:14px;">No transactions yet</h3><p>Your activity will appear here once you make a deposit.</p></div>`;
+  } else {
+    recentEl.innerHTML = txs.map(tx=>`
+      <div class="li">
+        <div class="li-ico" style="background:${txColor(tx.type)};">${txIcon(tx.type)}</div>
+        <div class="li-info"><div class="li-name">${tx.description}</div><div class="li-sub">${Utils.timeAgo(tx.date)}</div></div>
+        <div class="li-right"><div class="li-val ${tx.type==='withdrawal'?'neg':''}">${tx.type==='withdrawal'?'-':'+'}${Utils.formatMoney(tx.amount)}</div></div>
+      </div>`).join('');
+  }
+
+  await drawGrowthChart();
+}
+
+// ─ Chart ─
+async function drawGrowthChart() {
+  const canvas = document.getElementById('growthChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth, H = 180;
+  canvas.width  = W * devicePixelRatio;
+  canvas.height = H * devicePixelRatio;
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+
+  // Build data from transactions
+  const txs   = await DB.getTransactions(USER.id);
+  const days  = 14;
+  const now   = Date.now();
+  const data  = [];
+  let running = WALLET.balance;
+
+  for (let i = days; i >= 0; i--) {
+    const dayAgo = now - i * 86400000;
+    const dayTxs = txs.filter(t => {
+      const d = new Date(t.date).getTime();
+      return d >= dayAgo && d < dayAgo + 86400000;
+    });
+    const delta = dayTxs.reduce((s,t)=> t.type==='withdrawal' ? s-t.amount : s+t.amount, 0);
+    data.unshift(running);
+    running -= delta;
+    if (running < 0) running = 0;
+  }
+  data.reverse();
+
+  if (data.every(v=>v===0)) { ctx.clearRect(0,0,W,H); return; }
+
+  const min = Math.max(0, Math.min(...data) * 0.9);
+  const max = Math.max(...data) * 1.1 || 100;
+  const pad = {t:16,r:14,b:26,l:14};
+  const cW = W - pad.l - pad.r;
+  const cH = H - pad.t - pad.b;
+  const xS = cW / (data.length - 1);
+  const yS = v => pad.t + cH - ((v - min) / (max - min)) * cH;
+
+  const grad = ctx.createLinearGradient(0, pad.t, 0, H - pad.b);
+  grad.addColorStop(0, 'rgba(0,198,255,0.32)');
+  grad.addColorStop(1, 'rgba(0,198,255,0.01)');
+
+  ctx.beginPath();
+  data.forEach((v,i) => { const x=pad.l+i*xS, y=yS(v); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); });
+  ctx.lineTo(pad.l + (data.length-1)*xS, H - pad.b);
+  ctx.lineTo(pad.l, H - pad.b);
+  ctx.closePath();
+  ctx.fillStyle = grad; ctx.fill();
+
+  ctx.beginPath();
+  data.forEach((v,i) => { const x=pad.l+i*xS, y=yS(v); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); });
+  ctx.strokeStyle='#00c6ff'; ctx.lineWidth=2.5; ctx.lineJoin='round'; ctx.stroke();
+
+  data.forEach((v,i) => {
+    const x=pad.l+i*xS, y=yS(v);
+    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle='#00c6ff'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x,y,2,0,Math.PI*2);
+    ctx.fillStyle='#020118'; ctx.fill();
+  });
+}
+
+// ─ Countdown to next UTC midnight ─
+function updateCountdown() {
+  const now  = new Date();
+  const next = new Date(now); next.setUTCHours(24,0,0,0);
+  const diff = next - now;
+  const h = String(Math.floor(diff/3600000)).padStart(2,'0');
+  const m = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  const s = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+  const el = document.getElementById('ov-countdown');
+  if (el) el.textContent = `${h}:${m}:${s}`;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ─ Auto-refresh profits every 30s ─
+setInterval(async () => {
+  await Engine.syncProfits(USER.id);
+  WALLET = await DB.getWallet(USER.id);
+  if (currentSec === 'overview') await renderOverview();
+  await updateBadges();
+}, 30000);
+
+// ═══════════════════════════════════════════════════════════════
+// INVEST
+// ═══════════════════════════════════════════════════════════════
+async function renderInvest() {
+  const actInvs = (await DB.getInvestments(USER.id)).filter(i=>i.status==='active');
+
+  // Active plans
+  const actEl = document.getElementById('invest-active-plans');
+  if (actInvs.length) {
+    actEl.innerHTML = actInvs.map(inv => {
+      const profit = Engine.calcProfit(inv);
+      const prog   = Utils.progressPercent(inv.startDate, inv.endDate);
+      const dr     = Utils.daysRemaining(inv.endDate);
+      return `<div class="plan-track" style="margin-bottom:12px;">
+        <div class="pt-top">
+          <div><div class="pt-badge">${inv.planName} · ACTIVE</div><div class="pt-name">${inv.days}-Day Plan</div><div class="pt-meta">Started ${Utils.formatDate(inv.startDate)} · Ends ${Utils.formatDate(inv.endDate)}</div></div>
+          <div style="text-align:right;font-family:var(--font);"><div style="font-size:20px;font-weight:900;color:var(--green);">${Utils.formatMoney(profit)}</div><div style="font-size:10px;color:var(--tx3);">Earned so far</div></div>
+        </div>
+        <div class="pt-amounts">
+          <div class="pt-amt"><div class="pt-amt-val" style="color:var(--cyan);">${Utils.formatMoney(inv.amount)}</div><div class="pt-amt-lbl">Invested</div></div>
+          <div class="pt-amt"><div class="pt-amt-val" style="color:var(--green);">${inv.dailyProfit}/day</div><div class="pt-amt-lbl">Daily Profit</div></div>
+          <div class="pt-amt"><div class="pt-amt-val" style="color:var(--gold);">${Utils.formatMoney(inv.totalReturn)}</div><div class="pt-amt-lbl">At Maturity</div></div>
+        </div>
+        <div class="pt-prog-row"><span>${prog.toFixed(1)}% complete</span><span>${dr} day${dr!==1?'s':''} remaining</span></div>
+        <div class="prog-bg"><div class="prog-fill" style="width:${prog}%;"></div></div>
+      </div>`;
+    }).join('');
+  } else {
+    actEl.innerHTML = '';
+  }
+
+  // Plan cards
+  document.getElementById('invest-plan-cards').innerHTML = Object.values(PLANS).map(p => `
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r3);padding:28px;transition:var(--t);${p.key==='standard'?'border-color:var(--cyan);background:linear-gradient(145deg,rgba(0,82,212,.14),rgba(0,198,255,.07));':''}" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform=''">
+      ${p.key==='standard'?'<div style="display:inline-block;background:var(--g1);color:#fff;font-family:var(--font);font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;margin-bottom:10px;">MOST POPULAR</div>':''}
+      <div style="font-size:32px;margin-bottom:10px;">${p.key==='starter'?'🌱':p.key==='standard'?'🚀':'👑'}</div>
+      <div style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:6px;">${p.name}</div>
+      <div style="font-family:var(--font);font-size:20px;font-weight:900;color:#fff;margin-bottom:4px;">$${p.min.toLocaleString()} – ${p.max===999999?'∞':'$'+p.max.toLocaleString()}</div>
+      <div style="font-size:13px;color:var(--cyan);margin-bottom:16px;">${(p.dailyRate*100).toFixed(0)}% Daily · ${p.days} Days</div>
+      <ul style="list-style:none;margin-bottom:18px;display:flex;flex-direction:column;gap:7px;">
+        <li style="font-size:12px;color:var(--tx2);"><i class="fa fa-check" style="color:var(--green);margin-right:7px;"></i>Total ROI: ${(p.dailyRate*100*p.days).toFixed(0)}%</li>
+        <li style="font-size:12px;color:var(--tx2);"><i class="fa fa-check" style="color:var(--green);margin-right:7px;"></i>${p.days}-day investment cycle</li>
+        <li style="font-size:12px;color:var(--tx2);"><i class="fa fa-check" style="color:var(--green);margin-right:7px;"></i>Daily profit to wallet</li>
+        <li style="font-size:12px;color:var(--tx2);"><i class="fa fa-check" style="color:var(--green);margin-right:7px;"></i>Instant withdrawal</li>
+      </ul>
+      <button class="btn btn-p" style="width:100%;" onclick="nav('deposit');setTimeout(()=>{ selDepPlan('${p.key}'); },100)"><i class="fa fa-rocket"></i> Invest Now</button>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DEPOSIT
+// ═══════════════════════════════════════════════════════════════
+let depSelPlan   = localStorage.getItem('swiftjs_pref_plan') || 'standard';
+let depSelCrypto = 'btc';
+
+async function renderDeposit() {
+  // Plan selector
+  document.getElementById('dep-plans').innerHTML = Object.values(PLANS).map(p=>`
+    <div class="cr-opt ${p.key===depSelPlan?'sel':''}" onclick="selDepPlan('${p.key}')">
+      <div class="cr-opt-ico">${p.key==='starter'?'🌱':p.key==='standard'?'🚀':'👑'}</div>
+      <div class="cr-opt-name">${p.name}</div>
+      <div class="cr-opt-sym">${(p.dailyRate*100).toFixed(0)}%/day · ${p.days}d</div>
+    </div>`).join('');
+
+  // Crypto selector
+  document.getElementById('dep-cryptos').innerHTML = Object.entries(CRYPTO_WALLETS).map(([k,c])=>`
+    <div class="cr-opt ${k===depSelCrypto?'sel':''}" onclick="selDepCrypto('${k}')">
+      <div class="cr-opt-ico"><i class="${c.iconClass} ${c.iconClass==='fab'?'fa-'+c.icon.replace('fa-',''):c.icon}" style="color:${cryptoColor(k)};"></i></div>
+      <div class="cr-opt-name">${c.name}</div>
+      <div class="cr-opt-sym">${c.symbol}${c.note?' · '+c.note:''}</div>
+    </div>`).join('');
+
+  updateDepSummary();
+  document.getElementById('dep-addr-panel').style.display = 'none';
+
+  // Pre-fill min amount for plan
+  const plan = PLANS[depSelPlan];
+  const amtInp = document.getElementById('dep-amount');
+  if (parseFloat(amtInp.value) < plan.min) amtInp.value = plan.min;
+  updateDepSummary();
+}
+
+function selDepPlan(key) { depSelPlan = key; renderDeposit(); }
+function selDepCrypto(key) { depSelCrypto = key; renderDeposit(); }
+
+function updateDepSummary() {
+  const amt  = parseFloat(document.getElementById('dep-amount')?.value) || 0;
+  const plan = PLANS[depSelPlan];
+  if (!plan) return;
+  document.getElementById('dep-daily').textContent = Utils.formatMoney(amt * plan.dailyRate);
+  document.getElementById('dep-dur').textContent   = plan.days + ' days';
+  document.getElementById('dep-total').textContent = Utils.formatMoney(amt + amt * plan.dailyRate * plan.days);
+}
+
+async function showDepAddress() {
+  const amt  = parseFloat(document.getElementById('dep-amount').value) || 0;
+  const plan = PLANS[depSelPlan];
+  if (amt < plan.min) { Utils.toast(`Minimum for ${plan.name} plan is $${plan.min.toLocaleString()}`, 'error'); return; }
+  if (amt > plan.max && plan.max !== 999999) { Utils.toast(`Maximum for ${plan.name} plan is $${plan.max.toLocaleString()}`, 'error'); return; }
+
+  const crypto = CRYPTO_WALLETS[depSelCrypto];
+  const addr   = await DB.getDepAddr(USER.id, depSelCrypto);
+
+  document.getElementById('dep-addr').textContent    = addr;
+  document.getElementById('dep-net-label').textContent = `${crypto.name} (${crypto.symbol})`;
+  document.getElementById('dep-warn-sym').textContent  = crypto.symbol;
+  document.getElementById('dep-addr-panel').style.display = 'block';
+  document.getElementById('dep-addr-panel').scrollIntoView({behavior:'smooth'});
+}
+
+function copyAddr() {
+  const addr = document.getElementById('dep-addr').textContent;
+  navigator.clipboard.writeText(addr).catch(()=>{});
+  Utils.toast('Wallet address copied!', 'success');
+}
+
+async function confirmDeposit() {
+  const txid = document.getElementById('dep-txid').value.trim();
+  const amt  = parseFloat(document.getElementById('dep-amount').value) || 0;
+  if (!txid) { Utils.toast('Please paste your transaction hash (TXID)', 'error'); return; }
+  if (amt < 100) { Utils.toast('Invalid amount', 'error'); return; }
+
+  // Activate plan (as pending until confirmed by admin in Supabase production)
+  await Engine.activatePlan(USER.id, depSelPlan, amt, depSelCrypto);
+  WALLET = await DB.getWallet(USER.id);
+  document.getElementById('dep-txid').value = '';
+  document.getElementById('dep-addr-panel').style.display = 'none';
+  Utils.toast(`Deposit submitted! Awaiting administrator on-chain validation.`, 'success');
+  localStorage.removeItem('swiftjs_pref_plan');
+  await updateBadges();
+  setTimeout(() => nav('overview'), 1800);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// WITHDRAW
+// ═══════════════════════════════════════════════════════════════
+let wdMethod = 'btc';
+
+async function renderWithdraw() {
+  document.getElementById('wd-available').textContent = Utils.formatMoney(WALLET.balance);
+
+  // If KYC is not verified, show lock overlay on withdrawal request form
+  const cardEl = document.getElementById('wd-request-card');
+  if (cardEl) {
+    if (USER.kycStatus !== 'verified') {
+      cardEl.style.overflow = 'hidden';
+      let overlay = document.getElementById('kyc-withdraw-lock');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'kyc-withdraw-lock';
+        overlay.style.position = 'absolute';
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.width = '100%';
+        overlay.style.height = '100%';
+        overlay.style.background = 'rgba(6, 8, 42, 0.9)';
+        overlay.style.backdropFilter = 'blur(6px)';
+        overlay.style.display = 'flex';
+        overlay.style.flexDirection = 'column';
+        overlay.style.alignItems = 'center';
+        overlay.style.justifyContent = 'center';
+        overlay.style.padding = '24px';
+        overlay.style.textAlign = 'center';
+        overlay.style.zIndex = '10';
+        
+        overlay.innerHTML = `
+          <div style="font-size:36px; margin-bottom:12px;">🔒</div>
+          <h3 style="font-family:var(--font); font-size:16px; font-weight:800; color:#fff; margin-bottom:6px;">KYC Verification Required</h3>
+          <p style="font-size:12px; color:var(--tx3); max-width:260px; margin-bottom:16px; line-height:1.6;">You must complete your KYC Identity verification before you can request withdrawals.</p>
+          <button class="btn btn-p btn-s" onclick="nav('profile')"><i class="fa fa-id-card"></i> Verify Identity</button>
+        `;
+        cardEl.appendChild(overlay);
+      }
+    } else {
+      const overlay = document.getElementById('kyc-withdraw-lock');
+      if (overlay) overlay.remove();
+      cardEl.style.overflow = 'visible';
+    }
+  }
+
+  // Methods
+  const methods = ['btc','eth','usdt','bnb','bank'];
+  document.getElementById('wd-methods').innerHTML = ['btc','eth','usdt','bnb'].map(k=>{
+    const c = CRYPTO_WALLETS[k];
+    return `<div class="cr-opt ${k===wdMethod?'sel':''}" onclick="selWDMethod('${k}')">
+      <div class="cr-opt-ico"><i class="${c.iconClass} ${c.iconClass==='fab'?'fa-'+c.icon.replace('fa-',''):c.icon}" style="color:${cryptoColor(k)};"></i></div>
+      <div class="cr-opt-name">${c.name}</div><div class="cr-opt-sym">${c.symbol}</div></div>`;
+  }).join('') + `<div class="cr-opt ${'bank'===wdMethod?'sel':''}" onclick="selWDMethod('bank')"><div class="cr-opt-ico"><i class="fa fa-building-columns" style="color:var(--cyan);"></i></div><div class="cr-opt-name">Bank Wire</div><div class="cr-opt-sym">3-5 days</div></div>`;
+
+  // History
+  const wds = (await DB.getTransactions(USER.id)).filter(t=>t.type==='withdrawal').slice(0,4);
+  const wdEl = document.getElementById('wd-history');
+  if (wds.length === 0) {
+    wdEl.innerHTML = '<div style="text-align:center;padding:18px;font-size:12px;color:var(--tx3);">No withdrawals yet.</div>';
+  } else {
+    wdEl.innerHTML = wds.map(t=>`
+      <div class="li">
+        <div class="li-ico" style="background:var(--g1);"><i class="fa fa-arrow-up"></i></div>
+        <div class="li-info"><div class="li-name">${t.description}</div><div class="li-sub">${Utils.formatDate(t.date)}</div></div>
+        <div class="li-right"><div class="li-val neg">-${Utils.formatMoney(t.amount)}</div><div class="li-date"><span class="status status-ok"><span class="s-dot"></span>${t.status.toUpperCase()}</span></div></div>
+      </div>`).join('');
+  }
+}
+
+async function selWDMethod(m) { wdMethod = m; await renderWithdraw(); }
+
+function updateWDCalc() {
+  const amt = parseFloat(document.getElementById('wd-amount').value) || 0;
+  const fee = amt * 0.01;
+  document.getElementById('wd-fee').textContent = Utils.formatMoney(fee);
+  document.getElementById('wd-net').textContent = Utils.formatMoney(amt - fee);
+}
+
+async function doWithdrawal() {
+  if (USER.kycStatus !== 'verified') {
+    Utils.toast('KYC Verification is required to withdraw funds.', 'error');
+    return;
+  }
+
+  const amt  = parseFloat(document.getElementById('wd-amount').value) || 0;
+  const addr = document.getElementById('wd-addr').value.trim();
+  const pin  = document.getElementById('wd-pin').value;
+
+  if (amt < 50)               { Utils.toast('Minimum withdrawal is $50', 'error'); return; }
+  if (amt > WALLET.balance)   { Utils.toast(`Insufficient balance. Available: ${Utils.formatMoney(WALLET.balance)}`, 'error'); return; }
+  if (!addr)                  { Utils.toast('Please enter a wallet address or bank details', 'error'); return; }
+  if (!pin)                   { Utils.toast('Please enter your security PIN', 'error'); return; }
+  if (USER.pin && !(await Auth.verifyPin(USER.id, pin))) { Utils.toast('Incorrect security PIN', 'error'); return; }
+  if (!USER.pin && pin.length < 4) { Utils.toast('PIN must be at least 4 digits', 'error'); return; }
+
+  await Engine.withdraw(USER.id, amt, wdMethod, addr);
+  WALLET = await DB.getWallet(USER.id);
+  document.getElementById('wd-amount').value = '';
+  document.getElementById('wd-addr').value   = '';
+  document.getElementById('wd-pin').value    = '';
+  document.getElementById('wd-fee').textContent = '$0.00';
+  document.getElementById('wd-net').textContent = '$0.00';
+  Utils.toast(`Withdrawal request submitted! Processing within compliance limits.`, 'success');
+  await renderWithdraw();
+  await updateBadges();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HISTORY
+// ═══════════════════════════════════════════════════════════════
+let histCurrentPage = 0;
+const HIST_PAGE_SIZE = 12;
+
+async function renderHistory() {
+  const search = (document.getElementById('hist-search')?.value || '').toLowerCase();
+  const filter = document.getElementById('hist-filter')?.value || '';
+  let txs = await DB.getTransactions(USER.id);
+
+  if (filter) txs = txs.filter(t=>t.type===filter);
+  if (search) txs = txs.filter(t=>t.description.toLowerCase().includes(search) || Utils.formatDate(t.date).toLowerCase().includes(search));
+
+  const total = txs.length;
+  const pages = Math.ceil(total / HIST_PAGE_SIZE);
+  histCurrentPage = Utils.clamp(histCurrentPage, 0, Math.max(0, pages-1));
+  const slice = txs.slice(histCurrentPage * HIST_PAGE_SIZE, (histCurrentPage+1) * HIST_PAGE_SIZE);
+
+  document.getElementById('hist-count').textContent = `${total} transaction${total!==1?'s':''}`;
+  document.getElementById('hist-prev').disabled = histCurrentPage===0;
+  document.getElementById('hist-next').disabled = histCurrentPage>=pages-1;
+
+  const tbody = document.getElementById('hist-tbody');
+  if (slice.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--tx3);font-size:13px;">No transactions found.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = slice.map(t=>`
+    <tr>
+      <td>${Utils.formatDateTime(t.date)}</td>
+      <td><span class="badge badge-${t.type==='deposit'?'dep':t.type==='profit'?'pft':t.type==='withdrawal'?'wd':'bon'}">${txIcon(t.type)} ${cap(t.type)}</span></td>
+      <td>${t.description}</td>
+      <td class="amount-${t.type==='withdrawal'?'neg':t.type==='deposit'?'pos':'pos'}">${t.type==='withdrawal'?'-':'+'} ${Utils.formatMoney(t.amount)}</td>
+      <td><span class="status status-ok"><span class="s-dot"></span>${t.status.toUpperCase()}</span></td>
+    </tr>`).join('');
+}
+
+function histPage(dir) { histCurrentPage += dir; renderHistory(); }
+
+async function exportCSV() {
+  const txs = await DB.getTransactions(USER.id);
+  const csv = 'Date,Type,Description,Amount,Status\n' + txs.map(t=>`"${Utils.formatDateTime(t.date)}","${t.type}","${t.description}","${Utils.formatMoney(t.amount)}","${t.status}"`).join('\n');
+  const a = document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='swiftjs_transactions.csv'; a.click();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// REFERRAL
+// ═══════════════════════════════════════════════════════════════
+async function renderReferral() {
+  const link = `https://swiftjs.io/ref/${USER.referralCode}`;
+  document.getElementById('ref-link-inp').value = link;
+
+  const refs = await DB.getReferrals(USER.id);
+  const totalComm = refs.reduce((s,r)=>s+r.commission,0);
+  document.getElementById('ref-stats').innerHTML = `
+    <div class="rs"><div class="rs-val">${refs.length}</div><div class="rs-lbl">Total Referrals</div></div>
+    <div class="rs"><div class="rs-val">${Utils.formatMoney(totalComm)}</div><div class="rs-lbl">Commissions Earned</div></div>
+    <div class="rs"><div class="rs-val">${refs.length}</div><div class="rs-lbl">Active Investors</div></div>`;
+
+  const wrap = document.getElementById('ref-table-wrap');
+  if (refs.length === 0) {
+    wrap.innerHTML = `<div class="empty-state"><div class="es-icon">🤝</div><h3>No referrals yet</h3><p>Share your link and start earning 5% commission on your friends' deposits.</p></div>`;
+  } else {
+    wrap.innerHTML = `<div style="overflow-x:auto;"><table class="tbl"><thead><tr><th>Name</th><th>Joined</th><th>Deposit</th><th>Commission</th></tr></thead><tbody>` +
+      refs.map(r=>`<tr><td>${r.name}</td><td>${Utils.formatDate(r.date)}</td><td class="amount-pos">${Utils.formatMoney(r.deposit)}</td><td class="amount-pos">+${Utils.formatMoney(r.commission)}</td></tr>`).join('') +
+      '</tbody></table></div>';
+  }
+}
+
+function copyRef() {
+  const link = document.getElementById('ref-link-inp').value;
+  navigator.clipboard.writeText(link).catch(()=>{});
+  Utils.toast('Referral link copied!', 'success');
+}
+
+function shareRef(platform) {
+  const link  = document.getElementById('ref-link-inp').value;
+  const msg   = `Join SwiftJS and start earning up to 15% daily returns on crypto investments! ${link}`;
+  const urls  = { telegram:`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(msg)}`, whatsapp:`https://wa.me/?text=${encodeURIComponent(msg)}`, twitter:`https://twitter.com/intent/tweet?text=${encodeURIComponent(msg)}` };
+  window.open(urls[platform], '_blank');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NOTIFICATIONS
+// ═══════════════════════════════════════════════════════════════
+async function renderNotifications() {
+  const notifs = await DB.getNotifications(USER.id);
+  const el     = document.getElementById('notif-list');
+  if (notifs.length === 0) {
+    el.innerHTML = `<div class="empty-state"><div class="es-icon">🔔</div><h3>All caught up!</h3><p>You have no notifications right now.</p></div>`;
+    return;
+  }
+  const colors = { success:'rgba(0,230,118,.12)', info:'rgba(0,198,255,.12)', error:'rgba(255,82,82,.12)', warning:'rgba(255,152,0,.12)' };
+  const fgcols = { success:'var(--green)', info:'var(--cyan)', error:'var(--red)', warning:'var(--orange)' };
+  el.innerHTML = notifs.map(n=>`
+    <div class="notif-item ${n.read?'':'unread'}">
+      <div class="ni-ico" style="background:${colors[n.type]||colors.info};color:${fgcols[n.type]||fgcols.info};">
+        <i class="fa ${n.icon||'fa-bell'}"></i>
+      </div>
+      <div style="flex:1;">
+        <div class="ni-title">${n.title}</div>
+        <div class="ni-sub">${n.body}</div>
+      </div>
+      <div class="ni-time">${Utils.timeAgo(n.date)}</div>
+    </div>`).join('');
+}
+
+async function markAllRead() {
+  await DB.markAllRead(USER.id);
+  await renderNotifications();
+  await updateBadges();
+  Utils.toast('All notifications marked as read', 'info');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PROFILE
+// ═══════════════════════════════════════════════════════════════
+async function renderProfile() {
+  document.getElementById('prof-fn').value = USER.firstName;
+  document.getElementById('prof-ln').value = USER.lastName;
+  document.getElementById('prof-email').value = USER.email;
+  document.getElementById('prof-phone').value = USER.phone || '';
+  document.getElementById('prof-country').value = USER.country || 'United Kingdom';
+
+  const invs = (await DB.getInvestments(USER.id)).filter(i=>i.status==='active');
+  const planLabel = invs.length ? PLANS[invs[0].plan].name + ' Plan' : 'No Active Plan';
+
+  const kycBadge = USER.kycStatus === 'verified'
+    ? '<div class="prof-badge"><i class="fa fa-shield-check"></i> KYC Verified</div>'
+    : USER.kycStatus === 'pending'
+    ? '<div class="prof-badge" style="color:var(--orange);"><i class="fa fa-triangle-exclamation"></i> KYC Pending</div>'
+    : '<div class="prof-badge" style="color:var(--red);"><i class="fa fa-circle-xmark"></i> KYC Rejected</div>';
+
+  document.getElementById('prof-hd').innerHTML = `
+    <div class="prof-ava">${USER.firstName[0].toUpperCase()}</div>
+    <div class="prof-info">
+      <h2>${USER.firstName} ${USER.lastName}</h2>
+      <p>${USER.email}${USER.phone?' · '+USER.phone:''}</p>
+      <p style="margin-top:2px;">${USER.country||''} · Member since ${Utils.formatDate(USER.createdAt)}</p>
+      <div class="prof-plan"><i class="fa fa-rocket"></i> ${planLabel}</div>
+    </div>
+    <div class="prof-badges">
+      ${kycBadge}
+      <div class="prof-badge"><i class="fa fa-circle" style="font-size:8px;"></i> Account Active</div>
+    </div>`;
+
+  const kycCont = document.getElementById('prof-kyc-container');
+  if (USER.kycStatus === 'verified') {
+    kycCont.innerHTML = `
+      <div class="f-sec-ttl"><i class="fa fa-id-card" style="color:var(--cyan);margin-right:7px;"></i>KYC Verification</div>
+      <div class="alert alert-ok" style="margin-bottom:14px;"><i class="fa fa-check-circle"></i> Identity verified. Withdrawal limit: $50,000/day</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.2);border-radius:var(--r2);padding:14px;text-align:center;"><i class="fa fa-id-card" style="font-size:22px;color:var(--green);margin-bottom:6px;display:block;"></i><div style="font-size:11px;color:var(--green);font-weight:700;">Gov. ID Verified ✓</div></div>
+        <div style="background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.2);border-radius:var(--r2);padding:14px;text-align:center;"><i class="fa fa-camera" style="font-size:22px;color:var(--green);margin-bottom:6px;display:block;"></i><div style="font-size:11px;color:var(--green);font-weight:700;">Selfie Verified ✓</div></div>
+      </div>`;
+  } else if (USER.kycStatus === 'pending') {
+    kycCont.innerHTML = `
+      <div class="f-sec-ttl"><i class="fa fa-id-card" style="color:var(--cyan);margin-right:7px;"></i>KYC Verification</div>
+      <div class="alert alert-warn" style="margin-bottom:14px;"><i class="fa fa-triangle-exclamation"></i> KYC Verification Pending. Withdrawals are restricted to $50/day.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:rgba(255,152,0,.06);border:1px solid rgba(255,152,0,.2);border-radius:var(--r2);padding:14px;text-align:center;"><i class="fa fa-id-card" style="font-size:22px;color:var(--orange);margin-bottom:6px;display:block;"></i><div style="font-size:11px;color:var(--orange);font-weight:700;">Gov. ID Pending...</div></div>
+        <div style="background:rgba(255,152,0,.06);border:1px solid rgba(255,152,0,.2);border-radius:var(--r2);padding:14px;text-align:center;"><i class="fa fa-camera" style="font-size:22px;color:var(--orange);margin-bottom:6px;display:block;"></i><div style="font-size:11px;color:var(--orange);font-weight:700;">Selfie Pending...</div></div>
+      </div>`;
+  } else {
+    kycCont.innerHTML = `
+      <div class="f-sec-ttl"><i class="fa fa-id-card" style="color:var(--cyan);margin-right:7px;"></i>KYC Verification</div>
+      <div class="alert alert-err" style="margin-bottom:14px;"><i class="fa fa-circle-xmark"></i> KYC Verification Rejected/Incomplete. Please submit documents to unlock full withdrawals.</div>
+      
+      <div style="background:rgba(255,255,255,.02); border:1px solid var(--border); border-radius:var(--r2); padding:16px; margin-top:10px;">
+        <div style="margin-bottom:12px;">
+          <label style="font-size:10px; font-weight:700; color:var(--tx2); display:block; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;">Government Issued ID (Passport / License)</label>
+          <input type="file" id="kyc-file-id" accept="image/*" style="font-size:12px; color:var(--tx3); width:100%; cursor:pointer;">
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="font-size:10px; font-weight:700; color:var(--tx2); display:block; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;">Selfie Photo holding your ID</label>
+          <input type="file" id="kyc-file-selfie" accept="image/*" style="font-size:12px; color:var(--tx3); width:100%; cursor:pointer;">
+        </div>
+        <button class="btn btn-p full" id="kyc-submit-btn" onclick="submitKYCFiles()"><i class="fa fa-upload"></i> Upload & Submit Verification</button>
+      </div>`;
+  }
+
+  document.getElementById('prof-stats').innerHTML = [
+    ['Total Balance', Utils.formatMoney(WALLET.balance), 'var(--cyan)'],
+    ['Total Profit', Utils.formatMoney(WALLET.totalProfit), 'var(--green)'],
+    ['Total Deposited', Utils.formatMoney(WALLET.totalDeposited), 'var(--tx2)'],
+    ['Total Withdrawn', Utils.formatMoney(WALLET.totalWithdrawn), 'var(--tx2)'],
+    ['Referral Earnings', Utils.formatMoney(WALLET.referralEarnings), 'var(--gold)'],
+    ['Referral Code', USER.referralCode, 'var(--cyan)'],
+  ].map(([lbl,val,color])=>`
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:12px;color:var(--tx3);">${lbl}</span>
+      <span style="font-family:var(--font);font-size:13px;font-weight:700;color:${color};">${val}</span>
+    </div>`).join('');
+}
+
+async function submitKYCFiles() {
+  const idIn = document.getElementById('kyc-file-id');
+  const selfieIn = document.getElementById('kyc-file-selfie');
+  
+  if (!idIn.files[0] || !selfieIn.files[0]) {
+    Utils.toast('Please select both your Government ID and Selfie photo.', 'error');
+    return;
+  }
+  
+  const btn = document.getElementById('kyc-submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Processing files...';
+  
+  const fileToBase64 = file => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = error => reject(error);
+  });
+  
+  try {
+    const idBase64 = await fileToBase64(idIn.files[0]);
+    const selfieBase64 = await fileToBase64(selfieIn.files[0]);
+    
+    // Save Base64 strings directly in profiles columns
+    await DB.updateUser(USER.id, {
+      kycStatus: 'pending',
+      kycDocumentUrl: idBase64,
+      kycSelfieUrl: selfieBase64
+    });
+    
+    USER = await DB.getUserById(USER.id);
+    await renderProfile();
+    Utils.toast('KYC documents submitted successfully for review!', 'success');
+  } catch (err) {
+    console.error("KYC upload failed:", err);
+    Utils.toast('Failed to upload files: ' + err.message, 'error');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa fa-upload"></i> Upload & Submit Verification';
+  }
+}
+
+async function saveProfile() {
+  const fn = document.getElementById('prof-fn').value.trim();
+  const ln = document.getElementById('prof-ln').value.trim();
+  const ph = document.getElementById('prof-phone').value.trim();
+  const co = document.getElementById('prof-country').value;
+  if (!fn || !ln) { Utils.toast('Name cannot be empty', 'error'); return; }
+  await DB.updateUser(USER.id, { firstName:fn, lastName:ln, phone:ph, country:co });
+  USER = await DB.getUserById(USER.id);
+  await initUI();
+  await renderProfile();
+  Utils.toast('Profile saved successfully!', 'success');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════════════════════════
+async function renderSettings() {
+  const user = await DB.getUserById(USER.id);
+  document.getElementById('twofa-status').textContent = user.twoFA ? 'Enabled ✓' : 'Disabled';
+  document.getElementById('twofa-btn').textContent    = user.twoFA ? 'Disable 2FA' : 'Enable 2FA';
+}
+
+async function changePassword() {
+  const cp = document.getElementById('s-cpw').value;
+  const np = document.getElementById('s-npw').value;
+  const cp2 = document.getElementById('s-cpw2').value;
+  const result = await Auth.changePassword(USER.id, cp, np, cp2);
+  if (!result.ok) { Utils.toast(result.error, 'error'); return; }
+  ['s-cpw','s-npw','s-cpw2'].forEach(id=>{ document.getElementById(id).value=''; });
+  Utils.toast('Password updated successfully!', 'success');
+}
+
+async function savePin() {
+  const pin  = document.getElementById('s-pin').value;
+  const pin2 = document.getElementById('s-pin2').value;
+  if (pin !== pin2) { Utils.toast('PINs do not match', 'error'); return; }
+  const result = await Auth.setPin(USER.id, pin);
+  if (!result.ok) { Utils.toast(result.error, 'error'); return; }
+  document.getElementById('s-pin').value = '';
+  document.getElementById('s-pin2').value = '';
+  Utils.toast('Security PIN set successfully!', 'success');
+}
+
+async function toggle2FA() {
+  const user = await DB.getUserById(USER.id);
+  await DB.updateUser(USER.id, { twoFA: !user.twoFA });
+  USER = await DB.getUserById(USER.id);
+  await renderSettings();
+  Utils.toast(USER.twoFA ? '2FA enabled successfully' : '2FA disabled', USER.twoFA ? 'success' : 'info');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════════
+function txColor(type) {
+  return { deposit:'var(--g4)', profit:'var(--g3)', withdrawal:'var(--g1)', bonus:'var(--g2)' }[type] || 'var(--g1)';
+}
+function txIcon(type) {
+  return { deposit:'<i class="fa fa-arrow-down"></i>', profit:'<i class="fa fa-coins"></i>', withdrawal:'<i class="fa fa-arrow-up"></i>', bonus:'<i class="fa fa-gift"></i>' }[type] || '';
+}
+function cap(s) { return s.charAt(0).toUpperCase()+s.slice(1); }
+function cryptoColor(k) {
+  return { btc:'#f7931a', eth:'#627eea', usdt:'#26a17b', bnb:'#f3ba2f', sol:'#9945ff' }[k] || 'var(--cyan)';
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// ═══════════════════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════════════════
+init();
+</script>
+</body>
+</html>

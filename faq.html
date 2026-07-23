@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ – SwiftJS</title>
+  <meta name="description" content="Frequently asked questions about SwiftJS – investments, withdrawals, security, and more.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .faq-layout { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
+    .faq-cats { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 6px; }
+    .faq-cat-btn {
+      display: flex; align-items: center; gap: 12px;
+      font-family: var(--font); font-size: 14px; font-weight: 600;
+      color: var(--tx2); padding: 12px 18px; border-radius: var(--r2);
+      cursor: pointer; background: transparent; border: 1px solid transparent;
+      transition: var(--t); text-align: left; width: 100%;
+    }
+    .faq-cat-btn:hover { color: #fff; background: var(--card); border-color: var(--border); }
+    .faq-cat-btn.active { color: var(--cyan); background: rgba(0, 198, 255, 0.08); border-color: var(--border2); }
+    .faq-cat-btn i { font-size: 16px; flex-shrink: 0; }
+    
+    .faq-group { display: none; }
+    .faq-group.active { display: block; }
+    .faq-group-title { font-family: var(--font); font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+
+    @media (max-width: 900px) {
+      .faq-layout { grid-template-columns: 1fr; }
+      .faq-cats { position: static; flex-direction: row; flex-wrap: wrap; margin-bottom: 24px; }
+      .faq-cat-btn { width: auto; flex: 1 1 150px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav solid" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="swiftjs_logo.png" alt="SwiftJS">
+      <div class="nav-logo-text">Swift<span>JS</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#plans">Plans</a></li>
+      <li><a href="index.html#how">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faq.html" class="active">FAQ</a></li>
+    </ul>
+    <div class="nav-auth">
+      <a href="auth.html" class="btn-out">Sign In</a>
+      <a href="auth.html#register" class="btn-in">Get Started</a>
+    </div>
+    <button class="hamburger" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mob" id="navMob">
+    <a href="index.html">Home</a>
+    <a href="index.html#plans">Plans</a>
+    <a href="index.html#how">How It Works</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <div class="nav-mob-auth">
+      <a href="auth.html" class="btn-out" style="flex:1;text-align:center;">Sign In</a>
+      <a href="auth.html#register" class="btn-in" style="flex:1;text-align:center;">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="tag" style="margin:0 auto 12px">Support</div>
+    <h1>Frequently Asked Questions</h1>
+    <p>Find answers to common questions about accounts, deposits, withdrawals, and trading plans.</p>
+  </div>
+</div>
+
+<!-- FAQ SECTION -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="faq-layout">
+      <!-- Category selector -->
+      <div class="faq-cats reveal-l">
+        <button class="faq-cat-btn active" data-cat="general" onclick="switchCat('general')"><i class="fa fa-info-circle"></i> General Questions</button>
+        <button class="faq-cat-btn" data-cat="investments" onclick="switchCat('investments')"><i class="fa fa-chart-line"></i> Investment Plans</button>
+        <button class="faq-cat-btn" data-cat="deposits" onclick="switchCat('deposits')"><i class="fa fa-wallet"></i> Deposits</button>
+        <button class="faq-cat-btn" data-cat="withdrawals" onclick="switchCat('withdrawals')"><i class="fa fa-money-bill-wave"></i> Withdrawals</button>
+        <button class="faq-cat-btn" data-cat="security" onclick="switchCat('security')"><i class="fa fa-shield-halved"></i> Security & KYC</button>
+        <button class="faq-cat-btn" data-cat="referrals" onclick="switchCat('referrals')"><i class="fa fa-users"></i> Referral Programme</button>
+      </div>
+
+      <!-- FAQ content -->
+      <div class="faq-content reveal-r">
+        <!-- GENERAL -->
+        <div class="faq-group active" id="cat-general">
+          <div class="faq-group-title">General Questions</div>
+          
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>What is SwiftJS and how does it work?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">SwiftJS is an automated investing platform that utilizes advanced artificial intelligence and high-frequency algorithms to trade cryptocurrency and forex markets. Users select an investment plan, deposit funds, and our systems trade on their behalf, distributing interest payments back to accounts every 24 hours.</div></div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>Who can register an account on SwiftJS?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">Anyone over the age of 18 can create a free account. However, we do not offer services in jurisdictions where algorithmic trading or digital asset investments are prohibited by local law.</div></div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>Is there a fee to register an account?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">No, account registration is completely free. We do not charge subscription fees or management charges. We generate revenue by taking a small spread on trading profits that exceed the target ROI of our plans.</div></div>
+          </div>
+        </div>
+
+        <!-- INVESTMENTS -->
+        <div class="faq-group" id="cat-investments">
+          <div class="faq-group-title">Investment Plans</div>
+          
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>What investment plans do you offer?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">We offer three main plans:<br>
+            • <strong>Starter:</strong> $200 – $999 deposit, 5% daily ROI for 7 days (Total ROI: 35%).<br>
+            • <strong>Standard:</strong> $1,000 – $4,999 deposit, 10% daily ROI for 14 days (Total ROI: 140%).<br>
+            • <strong>Premium:</strong> $5,000+ deposit, 15% daily ROI for 30 days (Total ROI: 450%).</div></div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>Are the daily returns guaranteed?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">While our algorithms have a verified 99.8% win rate historically, all financial investments carry market risk. Our daily payouts represent the target rates our algorithms aim to hit. We maintain a reserves pool to cover volatility and guarantee consistent payouts.</div></div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>Can I run multiple investment plans at the same time?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">Yes! You can purchase and run multiple active plans simultaneously. The daily returns from all active plans will accumulate in your unified balance.</div></div>
+          </div>
+        </div>
+
+        <!-- DEPOSITS -->
+        <div class="faq-group" id="cat-deposits">
+          <div class="faq-group-title">Deposits</div>
+          
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>What deposit methods are accepted?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">We accept deposits via major cryptocurrencies including Bitcoin (BTC), Ethereum (ETH), USDT (TRC-20), BNB, and Solana (SOL). All deposit actions generate a unique payment address in your dashboard.</div></div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>How long does it take for deposits to clear?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">Deposits are verified automatically on the blockchain. Once the transaction receives 1 confirmation (for BTC/USDT/BNB) or 12 confirmations (for ETH), your investment plan will be activated immediately. This typically takes 5 to 20 minutes.</div></div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>What is the minimum deposit?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">The minimum deposit to activate our Starter plan is $200. Any deposits lower than this threshold cannot be processed and will remain pending.</div></div>
+          </div>
+        </div>
+
+        <!-- WITHDRAWALS -->
+        <div class="faq-group" id="cat-withdrawals">
+          <div class="faq-group-title">Withdrawals</div>
+          
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>What is the minimum withdrawal amount?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">The minimum withdrawal amount is $50.</div></div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>How fast are withdrawals processed?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">Crypto withdrawals are processed automatically by our API and sent to your wallet within 1 hour. Bank wire withdrawals can take 3 to 5 business days to clear depending on your location.</div></div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>Are there fees on withdrawals?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">Yes, a small processing fee of 1% is applied to all withdrawals to cover network gas fees and administrative costs. This fee is automatically deducted from your request.</div></div>
+          </div>
+        </div>
+
+        <!-- SECURITY -->
+        <div class="faq-group" id="cat-security">
+          <div class="faq-group-title">Security & KYC</div>
+          
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>How are my funds secured?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">We store 95% of digital assets in secure cold-storage wallets. Our platform runs on encrypted servers with SSL protection, database segregation, and strict rate limits. We also require security PINs to authorise all withdrawals.</div></div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>Is KYC verification mandatory?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">We require identity verification (such as government-issued ID and selfie) to comply with international Anti-Money Laundering (AML) standards. All verified users enjoy daily withdrawal limits of up to $50,000.</div></div>
+          </div>
+        </div>
+
+        <!-- REFERRALS -->
+        <div class="faq-group" id="cat-referrals">
+          <div class="faq-group-title">Referral Programme</div>
+          
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>How does the referral program work?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">You can find your unique referral link inside the "Referral" tab in your dashboard. Share this link with friends. When they create an account and make their first deposit, you will instantly earn a <strong>5% commission</strong> added to your available balance.</div></div>
+          </div>
+
+          <div class="acc-item">
+            <div class="acc-q" onclick="toggleAcc(this)"><span>Do I need an active investment plan to earn referral commissions?</span><div class="acc-q-icon"><i class="fa fa-plus"></i></div></div>
+            <div class="acc-a"><div class="acc-a-inner">No, you do not need to have deposited money or hold an active plan to refer other users. Anyone with a registered account can share their link and earn referral bonuses.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Swift<span>JS</span></div>
+      <p>SwiftJS is a technology-driven investment platform that leverages artificial intelligence and algorithmic trading to deliver consistent daily returns across global financial markets.</p>
+      <div class="socials">
+        <a href="#" class="soc"><i class="fab fa-telegram"></i></a>
+        <a href="#" class="soc"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="soc"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="soc"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="auth.html">Create Account</a></li>
+        <li><a href="auth.html">Sign In</a></li>
+        <li><a href="index.html#plans">Investment Plans</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="terms.html">Risk Disclosure</a></li>
+        <li><a href="privacy.html">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 SwiftJS Financial Technology Ltd. All rights reserved. &nbsp;·&nbsp; Registered in England & Wales &nbsp;·&nbsp; <strong style="color:var(--cyan);">Investment involves risk. Past performance is not indicative of future results.</strong></p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa fa-arrow-up"></i></button>
+
+<script src="js/core.js"></script>
+<script>
+  // Navbar toggle
+  const nav = document.getElementById('nav');
+  const ham = document.getElementById('ham');
+  const navMob = document.getElementById('navMob');
+  window.addEventListener('scroll',()=>{ nav.classList.toggle('solid', scrollY>20); document.getElementById('btt').classList.toggle('vis', scrollY>300); });
+  ham.addEventListener('click',()=>{ ham.classList.toggle('open'); navMob.classList.toggle('open'); });
+
+  // Scroll reveals
+  const obs = new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); }),{threshold:.12});
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+
+  // Category Switch
+  function switchCat(cat) {
+    document.querySelectorAll('.faq-cat-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.cat === cat);
+    });
+    document.querySelectorAll('.faq-group').forEach(grp => {
+      grp.classList.toggle('active', grp.id === 'cat-' + cat);
+    });
+  }
+
+  // Accordion toggle
+  function toggleAcc(header) {
+    const item = header.parentElement;
+    const isOpen = item.classList.contains('open');
+    
+    // Close other items in the same category
+    item.parentElement.querySelectorAll('.acc-item').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.acc-a').style.maxHeight = null;
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      const ans = item.querySelector('.acc-a');
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+    }
+  }
+</script>
+</body>
+</html>

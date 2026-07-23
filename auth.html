@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In / Create Account – SwiftJS</title>
+  <meta name="description" content="Sign in or create your free SwiftJS account to start earning daily crypto investment returns.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body{min-height:100vh;display:flex;flex-direction:column;align-items:stretch;background:radial-gradient(ellipse at 30% 60%,rgba(0,82,212,.14),transparent 55%),radial-gradient(ellipse at 80% 20%,rgba(124,58,237,.1),transparent 50%),var(--bg);}
+    .auth-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:80px 20px 40px;}
+    .auth-box{width:100%;max-width:480px;}
+    .auth-logo{text-align:center;margin-bottom:28px;}
+    .auth-logo a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;}
+    .auth-logo img{width:36px;height:36px;border-radius:8px;object-fit:cover;}
+    .auth-logo-txt{font-family:var(--font);font-size:20px;font-weight:900;}
+    .auth-logo-txt span{background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .auth-card{background:rgba(6,8,42,.92);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:var(--r4);padding:40px 36px;}
+    /* Tabs */
+    .auth-tabs{display:flex;background:rgba(255,255,255,.04);border-radius:var(--r2);padding:4px;margin-bottom:28px;}
+    .auth-tab{flex:1;text-align:center;padding:10px;font-family:var(--font);font-size:14px;font-weight:600;color:var(--tx2);border-radius:var(--r);cursor:pointer;transition:var(--t);}
+    .auth-tab.on{background:var(--g1);color:#fff;box-shadow:0 4px 14px rgba(0,82,212,.4);}
+    /* Forms */
+    .auth-form{display:none;}
+    .auth-form.on{display:block;}
+    .auth-title{font-family:var(--font);font-size:22px;font-weight:800;color:#fff;margin-bottom:4px;}
+    .auth-sub{font-size:13px;color:var(--tx3);margin-bottom:22px;}
+    .a-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+    .a-group label{font-family:var(--font);font-size:10.5px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.5px;}
+    .a-wrap{position:relative;}
+    .a-wrap i.ai{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--tx3);font-size:13px;pointer-events:none;}
+    .a-in{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--r);padding:12px 13px 12px 36px;color:#fff;font-family:var(--body);font-size:14px;outline:none;transition:var(--t);appearance:none;}
+    .a-in.ni{padding-left:13px;}
+    .a-in::placeholder{color:var(--tx3);}
+    .a-in:focus{border-color:var(--cyan);background:rgba(0,198,255,.05);box-shadow:0 0 0 3px rgba(0,198,255,.09);}
+    .a-in option{background:#06082a;}
+    .eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--tx3);cursor:pointer;padding:4px;transition:var(--t);}
+    .eye-btn:hover{color:#fff;}
+    /* Row */
+    .a-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    /* Extras */
+    .a-opts{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+    .a-check{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;color:var(--tx2);}
+    .a-check input{accent-color:var(--cyan);width:15px;height:15px;cursor:pointer;}
+    .a-link{font-size:13px;color:var(--cyan);font-weight:600;}
+    .a-link:hover{color:#fff;}
+    /* Submit */
+    .a-btn{width:100%;font-family:var(--font);font-size:15px;font-weight:700;color:#fff;background:var(--g1);padding:14px;border-radius:var(--r2);border:none;cursor:pointer;transition:var(--t);box-shadow:0 5px 20px rgba(0,82,212,.4);margin-bottom:18px;}
+    .a-btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,82,212,.6);}
+    .a-btn:disabled{opacity:.5;pointer-events:none;}
+    /* Divider */
+    .a-div{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+    .a-div::before,.a-div::after{content:'';flex:1;height:1px;background:var(--border);}
+    .a-div span{font-size:11px;color:var(--tx3);}
+    /* Social */
+    .a-socials{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+    .a-soc{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r);color:var(--tx2);font-size:13px;font-family:var(--font);font-weight:500;cursor:pointer;transition:var(--t);}
+    .a-soc:hover{border-color:var(--border2);color:#fff;background:rgba(0,198,255,.06);}
+    /* Footer link */
+    .a-footer{text-align:center;font-size:13px;color:var(--tx3);}
+    .a-footer a{color:var(--cyan);font-weight:600;}
+    /* Error/Success */
+    .a-msg{font-size:13px;padding:11px 14px;border-radius:var(--r);margin-bottom:14px;display:none;align-items:center;gap:8px;}
+    .a-msg.err{background:rgba(255,82,82,.1);border:1px solid rgba(255,82,82,.25);color:var(--red);}
+    .a-msg.ok{background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.25);color:var(--green);}
+    /* Password strength */
+    .pwd-bars{display:flex;gap:3px;margin-top:5px;}
+    .pwd-bar{flex:1;height:3px;border-radius:2px;background:var(--border);transition:var(--t);}
+    .pwd-hint{font-size:11px;color:var(--tx3);margin-top:3px;}
+    /* Steps (register) */
+    .steps-ind{display:flex;align-items:center;gap:0;margin-bottom:24px;}
+    .si{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;}
+    .si-circle{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:12px;font-weight:700;color:var(--tx3);transition:var(--t);}
+    .si-lbl{font-size:10px;color:var(--tx3);font-family:var(--font);font-weight:600;transition:var(--t);}
+    .si.on .si-circle{background:var(--g1);border-color:transparent;color:#fff;box-shadow:0 3px 12px rgba(0,82,212,.5);}
+    .si.on .si-lbl{color:var(--cyan);}
+    .si.done .si-circle{background:rgba(0,230,118,.15);border-color:var(--green);color:var(--green);}
+    .si-line{flex:2;height:2px;background:var(--border);border-radius:1px;position:relative;top:-12px;}
+    .si-line.done{background:var(--g1);}
+    /* Step panels */
+    .reg-panel{display:none;}
+    .reg-panel.on{display:block;}
+    @media(max-width:520px){.auth-card{padding:28px 18px;} .a-row{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+<nav class="nav solid" style="position:fixed;">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="swiftjs_logo.png" alt="SwiftJS">
+      <div class="nav-logo-text">Swift<span>JS</span></div>
+    </a>
+    <div style="margin-left:auto;font-size:13px;color:var(--tx3);">
+      <i class="fa fa-shield-halved" style="color:var(--green);margin-right:5px;"></i> 256-bit encrypted & secure
+    </div>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <a href="index.html">
+        <img src="swiftjs_logo.png" alt="">
+        <div class="auth-logo-txt">Swift<span>JS</span></div>
+      </a>
+    </div>
+
+    <div class="auth-card">
+      <!-- TABS -->
+      <div class="auth-tabs">
+        <div class="auth-tab on" id="tab-login" onclick="switchTab('login')">Sign In</div>
+        <div class="auth-tab" id="tab-register" onclick="switchTab('register')">Create Account</div>
+      </div>
+
+      <!-- ===== LOGIN FORM ===== -->
+      <div class="auth-form on" id="form-login">
+        <div class="auth-title">Welcome back 👋</div>
+        <div class="auth-sub">Sign in to access your investment dashboard.</div>
+
+        <div class="a-msg err" id="l-err"><i class="fa fa-circle-xmark"></i><span id="l-err-txt"></span></div>
+
+        <div class="a-group">
+          <label>Email Address</label>
+          <div class="a-wrap">
+            <i class="fa fa-envelope ai"></i>
+            <input class="a-in" type="email" id="l-email" placeholder="you@example.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="a-group">
+          <label>Password</label>
+          <div class="a-wrap">
+            <i class="fa fa-lock ai"></i>
+            <input class="a-in" type="password" id="l-pass" placeholder="••••••••" autocomplete="current-password">
+            <button class="eye-btn" onclick="toggleEye('l-pass',this)"><i class="fa fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="a-opts">
+          <label class="a-check"><input type="checkbox" id="l-rem"> Remember me</label>
+          <a href="#" class="a-link" onclick="switchTab('forgot'); return false;">Forgot password?</a>
+        </div>
+        <button class="a-btn" id="l-btn" onclick="doLogin()"><i class="fa fa-arrow-right-to-bracket"></i> Sign In</button>
+
+        <div class="a-div"><span>or continue with</span></div>
+        <div class="a-socials">
+          <button class="a-soc" onclick="doSocialLogin('google'); return false;"><i class="fab fa-google" style="color:#ea4335;"></i> Google</button>
+          <button class="a-soc" onclick="socialNotice(); return false;"><i class="fab fa-telegram" style="color:#2ca5e0;"></i> Telegram</button>
+        </div>
+        <div class="a-footer">Don't have an account? <a href="#" onclick="switchTab('register'); return false;">Create one free</a></div>
+      </div>
+
+      <!-- ===== REGISTER FORM ===== -->
+      <div class="auth-form" id="form-register">
+        <div class="auth-title">Create Account 🚀</div>
+        <div class="auth-sub">Join 12,847+ investors. Get started in under 60 seconds.</div>
+
+        <div class="a-msg err" id="r-err"><i class="fa fa-circle-xmark"></i><span id="r-err-txt"></span></div>
+        <div class="a-msg ok"  id="r-ok"><i class="fa fa-check-circle"></i><span id="r-ok-txt"></span></div>
+
+        <!-- Step indicator -->
+        <div class="steps-ind">
+          <div class="si on" id="si1"><div class="si-circle">1</div><div class="si-lbl">Profile</div></div>
+          <div class="si-line" id="sl1"></div>
+          <div class="si" id="si2"><div class="si-circle">2</div><div class="si-lbl">Security</div></div>
+          <div class="si-line" id="sl2"></div>
+          <div class="si" id="si3"><div class="si-circle">3</div><div class="si-lbl">Plan</div></div>
+        </div>
+
+        <!-- STEP 1: Profile -->
+        <div class="reg-panel on" id="rp1">
+          <div class="a-socials" style="margin-bottom:18px;">
+            <button class="a-soc" onclick="doSocialLogin('google'); return false;"><i class="fab fa-google" style="color:#ea4335;"></i> Sign up with Google</button>
+            <button class="a-soc" onclick="socialNotice(); return false;"><i class="fab fa-telegram" style="color:#2ca5e0;"></i> Sign up with Telegram</button>
+          </div>
+          <div class="a-div" style="margin-bottom:18px;"><span>or create account manually</span></div>
+
+          <div class="a-row">
+            <div class="a-group">
+              <label>First Name</label>
+              <div class="a-wrap"><i class="fa fa-user ai"></i><input class="a-in" type="text" id="r-fn" placeholder="John"></div>
+            </div>
+            <div class="a-group">
+              <label>Last Name</label>
+              <div class="a-wrap"><i class="fa fa-user ai"></i><input class="a-in" type="text" id="r-ln" placeholder="Doe"></div>
+            </div>
+          </div>
+          <div class="a-group">
+            <label>Email Address</label>
+            <div class="a-wrap"><i class="fa fa-envelope ai"></i><input class="a-in" type="email" id="r-email" placeholder="you@example.com"></div>
+          </div>
+          <div class="a-group">
+            <label>Phone Number</label>
+            <div class="a-wrap"><i class="fa fa-phone ai"></i><input class="a-in" type="tel" id="r-phone" placeholder="+1 234 567 8900"></div>
+          </div>
+          <div class="a-group">
+            <label>Country</label>
+            <div class="a-wrap">
+              <i class="fa fa-globe ai"></i>
+              <select class="a-in" id="r-country">
+                <option value="">Select country...</option>
+                <option>United Kingdom</option><option>United States</option><option>Canada</option>
+                <option>Australia</option><option>Germany</option><option>France</option>
+                <option>South Africa</option><option>Kenya</option><option>Nigeria</option>
+                <option>Ghana</option><option>United Arab Emirates</option><option>Singapore</option>
+                <option>India</option><option>Netherlands</option><option>Sweden</option>
+                <option>Switzerland</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <button class="a-btn" onclick="regStep1()">Continue <i class="fa fa-arrow-right"></i></button>
+          <div class="a-footer">Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a></div>
+        </div>
+
+        <!-- STEP 2: Security -->
+        <div class="reg-panel" id="rp2">
+          <div class="a-group">
+            <label>Password</label>
+            <div class="a-wrap">
+              <i class="fa fa-lock ai"></i>
+              <input class="a-in" type="password" id="r-pass" placeholder="Create a strong password" oninput="pwStrength(this)">
+              <button class="eye-btn" onclick="toggleEye('r-pass',this)"><i class="fa fa-eye"></i></button>
+            </div>
+            <div class="pwd-bars"><div class="pwd-bar" id="pb1"></div><div class="pwd-bar" id="pb2"></div><div class="pwd-bar" id="pb3"></div><div class="pwd-bar" id="pb4"></div></div>
+            <div class="pwd-hint" id="pwd-hint">Enter a password</div>
+          </div>
+          <div class="a-group">
+            <label>Confirm Password</label>
+            <div class="a-wrap">
+              <i class="fa fa-lock ai"></i>
+              <input class="a-in" type="password" id="r-pass2" placeholder="Re-enter password">
+              <button class="eye-btn" onclick="toggleEye('r-pass2',this)"><i class="fa fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="a-group">
+            <label>Referral Code <span style="color:var(--tx3);font-size:10px;">(Optional)</span></label>
+            <div class="a-wrap"><i class="fa fa-gift ai"></i><input class="a-in" type="text" id="r-ref" placeholder="e.g. JOH-A4BC"></div>
+          </div>
+          <button class="a-btn" onclick="regStep2()">Continue <i class="fa fa-arrow-right"></i></button>
+          <button style="width:100%;background:none;border:1px solid var(--border);color:var(--tx2);padding:11px;border-radius:var(--r2);font-family:var(--font);font-size:14px;font-weight:600;margin-top:-8px;cursor:pointer;transition:var(--t);" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'" onclick="regBack(1)">← Back</button>
+        </div>
+
+        <!-- STEP 3: Plan -->
+        <div class="reg-panel" id="rp3">
+          <div style="font-size:13px;color:var(--tx2);margin-bottom:16px;line-height:1.7;">Select a starting plan. You can always switch later. Plans activate after your first deposit.</div>
+          <div id="plan-opts" style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
+            <!-- Rendered by JS -->
+          </div>
+          <label class="a-check" style="margin-bottom:18px;align-items:flex-start;">
+            <input type="checkbox" id="r-terms" style="margin-top:2px;">
+            <span style="font-size:13px;color:var(--tx2);line-height:1.5;">I agree to the <a href="terms.html" target="_blank" class="a-link">Terms of Service</a>, <a href="privacy.html" target="_blank" class="a-link">Privacy Policy</a> and <a href="terms.html" target="_blank" class="a-link">Risk Disclosure</a>.</span>
+          </label>
+          <button class="a-btn" id="r-submit" onclick="doRegister()"><i class="fa fa-rocket"></i> Create My Account</button>
+          <button style="width:100%;background:none;border:1px solid var(--border);color:var(--tx2);padding:11px;border-radius:var(--r2);font-family:var(--font);font-size:14px;font-weight:600;margin-top:-8px;cursor:pointer;transition:var(--t);" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'" onclick="regBack(2)">← Back</button>
+        </div>
+
+        <!-- STEP 4: Success -->
+        <div class="reg-panel" id="rp4" style="text-align:center;padding:16px 0;">
+          <div style="width:72px;height:72px;border-radius:50%;background:rgba(0,230,118,.12);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--green);margin:0 auto 18px;">
+            <i class="fa fa-check"></i>
+          </div>
+          <div style="font-family:var(--font);font-size:22px;font-weight:800;color:#fff;margin-bottom:8px;">Account Created! 🎉</div>
+          <div style="font-size:14px;color:var(--tx2);margin-bottom:24px;line-height:1.7;">Welcome to SwiftJS! Your account is live and ready. Redirecting to your dashboard...</div>
+          <div style="width:40px;height:4px;background:var(--g1);border-radius:2px;margin:0 auto;animation:grow 2s linear forwards;">
+          </div>
+          <style>@keyframes grow{from{width:0}to{width:200px}}</style>
+        </div>
+      </div> <!-- Closes #form-register -->
+
+      <!-- ===== FORGOT PASSWORD FORM ===== -->
+      <div class="auth-form" id="form-forgot">
+        <div class="auth-title">Reset Password 🔑</div>
+        <div class="auth-sub">Enter your email and we'll send you a password recovery link.</div>
+
+        <div class="a-msg err" id="f-err"><i class="fa fa-circle-xmark"></i><span id="f-err-txt"></span></div>
+        <div class="a-msg ok"  id="f-ok"><i class="fa fa-check-circle"></i><span id="f-ok-txt"></span></div>
+
+        <div class="a-group">
+          <label>Email Address</label>
+          <div class="a-wrap">
+            <i class="fa fa-envelope ai"></i>
+            <input class="a-in" type="email" id="f-email" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <button class="a-btn" id="f-btn" onclick="doForgot()"><i class="fa fa-paper-plane"></i> Send Recovery Link</button>
+        <div class="a-footer" style="margin-top:16px;text-align:center;"><a href="#" class="a-link" onclick="switchTab('login'); return false;"><i class="fa fa-arrow-left"></i> Back to Login</a></div>
+      </div>
+
+      <!-- ===== RESET PASSWORD CONFIRM FORM ===== -->
+      <div class="auth-form" id="form-reset-password">
+        <div class="auth-title">Create New Password 🔒</div>
+        <div class="auth-sub">Enter a strong, secure new password for your account.</div>
+
+        <div class="a-msg err" id="rp-err"><i class="fa fa-circle-xmark"></i><span id="rp-err-txt"></span></div>
+        <div class="a-msg ok"  id="rp-ok"><i class="fa fa-check-circle"></i><span id="rp-ok-txt"></span></div>
+
+        <div class="a-group">
+          <label>New Password (min 8 chars)</label>
+          <div class="a-wrap">
+            <i class="fa fa-lock ai"></i>
+            <input class="a-in" type="password" id="rp-pass" placeholder="••••••••">
+            <button class="eye-btn" onclick="toggleEye('rp-pass',this)"><i class="fa fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="a-group">
+          <label>Confirm Password</label>
+          <div class="a-wrap">
+            <i class="fa fa-lock ai"></i>
+            <input class="a-in" type="password" id="rp-pass2" placeholder="••••••••">
+            <button class="eye-btn" onclick="toggleEye('rp-pass2',this)"><i class="fa fa-eye"></i></button>
+          </div>
+        </div>
+
+        <button class="a-btn" id="rp-btn" onclick="doResetConfirm()"><i class="fa fa-save"></i> Save New Password</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script>
+// ── REDIRECT IF ALREADY LOGGED IN ──
+Utils.requireGuest();
+
+// ── TAB SWITCH ──
+function switchTab(tab) {
+  const hideTabs = (tab === 'forgot' || tab === 'reset-password');
+  document.querySelector('.auth-tabs').style.display = hideTabs ? 'none' : 'flex';
+
+  ['login','register','forgot','reset-password'].forEach(t=>{
+    const tabEl = document.getElementById('tab-'+t);
+    const formEl = document.getElementById('form-'+t);
+    if(tabEl) tabEl.classList.toggle('on', t===tab);
+    if(formEl) formEl.classList.toggle('on', t===tab);
+  });
+  clearMsgs();
+}
+
+// ── Check URL hash for direct tab ──
+if(location.hash === '#register') switchTab('register');
+if(location.hash === '#reset-password' || location.hash.includes('type=recovery') || location.hash.includes('recovery')) switchTab('reset-password');
+
+// ── HELPERS ──
+function showErr(id, msg){ const el=document.getElementById(id); el.querySelector('span').textContent=msg; el.style.display='flex'; }
+function hideMsg(id){ document.getElementById(id).style.display='none'; }
+function clearMsgs(){ ['l-err','r-err','r-ok','f-err','f-ok','rp-err','rp-ok'].forEach(hideMsg); }
+
+function toggleEye(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  const show = inp.type==='password';
+  inp.type = show ? 'text' : 'password';
+  btn.querySelector('i').className = show ? 'fa fa-eye-slash' : 'fa fa-eye';
+}
+
+function setLoading(btnId, loading, txt='') {
+  const btn = document.getElementById(btnId);
+  btn.disabled = loading;
+  if(loading) btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> ' + txt;
+}
+
+// ── PASSWORD STRENGTH ──
+function pwStrength(inp) {
+  const v = inp.value;
+  const checks = [v.length>=8, /[A-Z]/.test(v), /[0-9]/.test(v), /[^A-Za-z0-9]/.test(v)];
+  const s = checks.filter(Boolean).length;
+  const colors=['','#ff5252','#ff9800','#00c6ff','#00e676'];
+  const labels=['Enter a password','Weak – too short','Fair – add numbers','Good – add symbols','Strong ✓'];
+  [1,2,3,4].forEach(i=>{ document.getElementById('pb'+i).style.background = i<=s ? colors[s] : 'var(--border)'; });
+  document.getElementById('pwd-hint').textContent = v.length===0 ? 'Enter a password' : labels[s];
+  document.getElementById('pwd-hint').style.color = colors[s]||'var(--tx3)';
+}
+
+// ── PLAN OPTIONS (register step 3) ──
+let selPlan = 'standard';
+function renderPlanOpts() {
+  const container = document.getElementById('plan-opts');
+  container.innerHTML = Object.values(PLANS).map(p=>`
+    <div class="plan-opt-row ${p.key===selPlan?'sel':''}" id="po-${p.key}" onclick="selPlanOpt('${p.key}')"
+      style="display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,.04);border:1px solid ${p.key===selPlan?'var(--cyan)':'var(--border)'};border-radius:var(--r2);cursor:pointer;transition:var(--t);">
+      <div style="width:14px;height:14px;border-radius:50%;border:2px solid ${p.key===selPlan?'var(--cyan)':'var(--border)'};flex-shrink:0;position:relative;">
+        ${p.key===selPlan?'<div style="position:absolute;inset:3px;border-radius:50%;background:var(--cyan);"></div>':''}
+      </div>
+      <div style="flex:1;">
+        <div style="font-family:var(--font);font-size:13px;font-weight:700;color:#fff;">${p.name}</div>
+        <div style="font-size:11px;color:var(--tx3);">$${p.min}–${p.max===999999?'∞':'$'+p.max.toLocaleString()} · ${(p.dailyRate*100).toFixed(0)}% Daily · ${p.days} Days</div>
+      </div>
+      <div style="font-family:var(--font);font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;background:${p.key==='starter'?'rgba(0,198,255,.1)':p.key==='standard'?'var(--g1)':'rgba(255,214,0,.12)'};color:${p.key==='starter'?'var(--cyan)':p.key==='standard'?'#fff':'var(--gold)'};">
+        ${p.key==='starter'?'Basic':p.key==='standard'?'Popular':'VIP'}
+      </div>
+    </div>`).join('');
+}
+function selPlanOpt(key) { selPlan=key; renderPlanOpts(); }
+renderPlanOpts();
+
+// ── REGISTER STEPS ──
+let regCurrentStep = 1;
+function goRegStep(n) {
+  [1,2,3,4].forEach(i=>document.getElementById('rp'+i).classList.toggle('on',i===n));
+  [1,2,3].forEach(i=>{
+    const si=document.getElementById('si'+i);
+    si.classList.remove('on','done');
+    if(i<n) si.classList.add('done');
+    else if(i===n) si.classList.add('on');
+  });
+  [1,2].forEach(i=>{ const sl=document.getElementById('sl'+i); if(sl) sl.classList.toggle('done',i<n); });
+  regCurrentStep=n; hideMsg('r-err'); hideMsg('r-ok');
+}
+function regBack(step){ goRegStep(step); }
+
+function regStep1(){
+  const fn=document.getElementById('r-fn').value.trim();
+  const ln=document.getElementById('r-ln').value.trim();
+  const em=document.getElementById('r-email').value.trim();
+  if(!fn||!ln){ showErr('r-err','Please enter your first and last name.'); return; }
+  if(!em||!em.includes('@')){ showErr('r-err','Please enter a valid email address.'); return; }
+  goRegStep(2);
+}
+
+function regStep2(){
+  const p1=document.getElementById('r-pass').value;
+  const p2=document.getElementById('r-pass2').value;
+  if(p1.length<8){ showErr('r-err','Password must be at least 8 characters.'); return; }
+  if(p1!==p2){ showErr('r-err','Passwords do not match.'); return; }
+  goRegStep(3);
+}
+
+function doRegister(){
+  if(!document.getElementById('r-terms').checked){ showErr('r-err','Please agree to the Terms of Service.'); return; }
+  const btn=document.getElementById('r-submit');
+  btn.disabled=true; btn.innerHTML='<i class="fa fa-spinner fa-spin"></i> Creating account...';
+  setTimeout(async ()=>{
+    const result = await Auth.register({
+      firstName: document.getElementById('r-fn').value.trim(),
+      lastName:  document.getElementById('r-ln').value.trim(),
+      email:     document.getElementById('r-email').value.trim(),
+      phone:     document.getElementById('r-phone').value.trim(),
+      country:   document.getElementById('r-country').value,
+      password:  document.getElementById('r-pass').value,
+      confirmPassword: document.getElementById('r-pass2').value,
+      referralCode: document.getElementById('r-ref').value.trim(),
+    });
+    if(!result.ok){ btn.disabled=false; btn.innerHTML='<i class="fa fa-rocket"></i> Create My Account'; showErr('r-err', result.error); return; }
+    // Save selected plan preference (used on dashboard)
+    localStorage.setItem('swiftjs_pref_plan', selPlan);
+    goRegStep(4);
+    setTimeout(()=>{ window.location.href='dashboard.html'; }, 2200);
+  }, 1200);
+}
+
+// ── LOGIN ──
+function doLogin(){
+  const email=document.getElementById('l-email').value.trim();
+  const pass=document.getElementById('l-pass').value;
+  setLoading('l-btn', true, 'Signing in...');
+  setTimeout(async ()=>{
+    const result = await Auth.login(email, pass);
+    if(!result.ok){ setLoading('l-btn',false); document.getElementById('l-btn').innerHTML='<i class="fa fa-arrow-right-to-bracket"></i> Sign In'; showErr('l-err', result.error); return; }
+    if(result.user.role === 'admin') {
+      window.location.href='admin.html';
+    } else {
+      window.location.href='dashboard.html';
+    }
+  }, 900);
+}
+
+// ── ENTER KEY ──
+document.addEventListener('keydown',e=>{ 
+  if(e.key==='Enter'){ 
+    const f=document.querySelector('.auth-form.on'); 
+    if(f.id==='form-login') doLogin(); 
+    else if(f.id==='form-forgot') doForgot();
+    else if(f.id==='form-reset-password') doResetConfirm();
+  } 
+});
+
+function socialNotice(){ showErr('l-err','Telegram login requires configuring a custom Telegram Bot. Please use Google or Email & Password.'); }
+
+async function doSocialLogin(provider) {
+  // Trigger Supabase OAuth redirect to Google Login page via Auth adapter
+  const result = await Auth.loginWithOAuth(provider);
+  if (result && !result.ok) {
+    showErr('l-err', result.error);
+  }
+}
+
+// ── FORGOT PASSWORD ──
+function doForgot() {
+  const email = document.getElementById('f-email').value.trim();
+  if (!email || !email.includes('@')) { showErr('f-err', 'Please enter a valid email address.'); return; }
+  
+  const btn = document.getElementById('f-btn');
+  btn.disabled = true; btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Sending link...';
+  
+  setTimeout(async () => {
+    const result = await Auth.resetPassword(email);
+    btn.disabled = false; btn.innerHTML = '<i class="fa fa-paper-plane"></i> Send Recovery Link';
+    if (!result.ok) {
+      showErr('f-err', result.error);
+    } else {
+      document.getElementById('f-ok-txt').textContent = 'Recovery link sent! Please check your email inbox.';
+      document.getElementById('f-ok').style.display = 'flex';
+      document.getElementById('f-email').value = '';
+    }
+  }, 1000);
+}
+
+// ── RESET CONFIRM ──
+function doResetConfirm() {
+  const p1 = document.getElementById('rp-pass').value;
+  const p2 = document.getElementById('rp-pass2').value;
+  
+  if (p1.length < 8) { showErr('rp-err', 'Password must be at least 8 characters.'); return; }
+  if (p1 !== p2) { showErr('rp-err', 'Passwords do not match.'); return; }
+  
+  const btn = document.getElementById('rp-btn');
+  btn.disabled = true; btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Saving password...';
+  
+  setTimeout(async () => {
+    const result = await Auth.updateUserPassword(p1);
+    btn.disabled = false; btn.innerHTML = '<i class="fa fa-save"></i> Save New Password';
+    if (!result.ok) {
+      showErr('rp-err', result.error);
+    } else {
+      document.getElementById('rp-ok-txt').textContent = 'Password reset successful! Redirecting to login...';
+      document.getElementById('rp-ok').style.display = 'flex';
+      setTimeout(() => {
+        window.location.hash = '';
+        switchTab('login');
+      }, 2500);
+    }
+  }, 1200);
+}
+</script>
+</body>
+</html>

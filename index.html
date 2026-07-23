@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftJS – Invest Smarter. Grow Faster.</title>
+  <meta name="description" content="SwiftJS is a premium crypto & forex investment platform powered by AI-driven algorithms. Earn up to 15% daily ROI.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="swiftjs_logo.png" alt="SwiftJS">
+      <div class="nav-logo-text">Swift<span>JS</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+    <div class="nav-auth">
+      <a href="auth.html" class="btn-out">Sign In</a>
+      <a href="auth.html#register" class="btn-in">Get Started</a>
+    </div>
+    <button class="hamburger" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mob" id="navMob">
+    <a href="index.html">Home</a>
+    <a href="#plans">Plans</a>
+    <a href="#how">How It Works</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <div class="nav-mob-auth">
+      <a href="auth.html" class="btn-out" style="flex:1;text-align:center;">Sign In</a>
+      <a href="auth.html#register" class="btn-in" style="flex:1;text-align:center;">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-body">
+    <div class="hero-left">
+      <div class="hero-pill reveal"><span></span> LIVE &nbsp;·&nbsp; 12,847 Active Investors</div>
+      <h1 class="hero-title reveal">
+        Invest in <em>Crypto & Forex</em><br>Earn Daily Returns
+      </h1>
+      <p class="hero-desc reveal">SwiftJS uses advanced AI-driven trading algorithms to generate consistent daily profits from global crypto and forex markets. Start earning from as little as $200.</p>
+      <div class="hero-cta reveal">
+        <a href="auth.html#register" class="btn-primary"><i class="fa fa-rocket"></i> Start Investing Free</a>
+        <a href="#how" class="btn-ghost"><i class="fa fa-play-circle"></i> See How It Works</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="h-stat">
+          <div class="h-stat-val" id="ctr-users">12,847</div>
+          <div class="h-stat-lbl">Active Users</div>
+        </div>
+        <div class="h-stat">
+          <div class="h-stat-val">$142M+</div>
+          <div class="h-stat-lbl">Paid Out</div>
+        </div>
+        <div class="h-stat">
+          <div class="h-stat-val">99.8%</div>
+          <div class="h-stat-lbl">Success Rate</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right reveal-r">
+      <div class="hero-img-wrap">
+        <img src="hero_banner.png" alt="Platform Preview">
+        <div class="hero-badge">
+          <div class="hero-badge-icon"><i class="fa fa-arrow-trend-up"></i></div>
+          <div>
+            <div class="hero-badge-text">+$2,840 Today</div>
+            <div class="hero-badge-sub">Profits distributed in last 24h</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="text-center">
+      <div class="tag reveal">Why SwiftJS</div>
+      <h2 class="section-title reveal">Built for <em>Serious Investors</em></h2>
+      <p class="section-sub reveal">Everything you need to grow your wealth with confidence and transparency.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon"><i class="fa fa-brain"></i></div>
+        <h3>AI-Powered Trading</h3>
+        <p>Our proprietary algorithms analyse 200+ market signals across crypto and forex pairs 24/7 to maximise your returns.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><i class="fa fa-shield-halved"></i></div>
+        <h3>Institutional-Grade Security</h3>
+        <p>256-bit AES encryption, cold storage for 95% of funds, two-factor authentication, and continuous security audits.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><i class="fa fa-bolt"></i></div>
+        <h3>Instant Daily Profits</h3>
+        <p>Profits are calculated in real-time and credited to your wallet every 24 hours. No waiting, no delays.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><i class="fa fa-globe"></i></div>
+        <h3>Global Accessibility</h3>
+        <p>Available in 140+ countries. Deposit and withdraw in Bitcoin, Ethereum, USDT, BNB, Solana, and bank wire.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><i class="fa fa-users"></i></div>
+        <h3>Referral Rewards</h3>
+        <p>Earn 5% commission on every deposit your referrals make. Build a passive income stream alongside your investments.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon"><i class="fa fa-headset"></i></div>
+        <h3>24/7 Support</h3>
+        <p>Dedicated support team available round the clock via live chat, email, and Telegram to help with any issues.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="section alt" id="plans">
+  <div class="wrap">
+    <div class="text-center">
+      <div class="tag reveal">Investment Plans</div>
+      <h2 class="section-title reveal">Choose Your <em>Growth Plan</em></h2>
+      <p class="section-sub reveal">Flexible plans designed for every investor — from first-timers to high-net-worth portfolios.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card reveal">
+        <div class="plan-label">Starter</div>
+        <div class="plan-icon">🌱</div>
+        <div class="plan-range">$200 – $999</div>
+        <div class="plan-rate"><i class="fa fa-arrow-trend-up"></i> 5% Daily Return · 7 Days</div>
+        <ul class="plan-list">
+          <li><i class="fa fa-check ok"></i> Minimum $200 deposit</li>
+          <li><i class="fa fa-check ok"></i> 5% daily profit</li>
+          <li><i class="fa fa-check ok"></i> 7-day cycle</li>
+          <li><i class="fa fa-check ok"></i> Total ROI: 35%</li>
+          <li><i class="fa fa-check ok"></i> Instant withdrawals</li>
+          <li><i class="fa fa-xmark no"></i> Priority support</li>
+        </ul>
+        <a href="auth.html#register" class="plan-btn">Start with Starter</a>
+      </div>
+      <div class="plan-card hot reveal">
+        <div class="plan-hot-badge">MOST POPULAR</div>
+        <div class="plan-label">Standard</div>
+        <div class="plan-icon">🚀</div>
+        <div class="plan-range">$1,000 – $4,999</div>
+        <div class="plan-rate"><i class="fa fa-arrow-trend-up"></i> 10% Daily Return · 14 Days</div>
+        <ul class="plan-list">
+          <li><i class="fa fa-check ok"></i> Minimum $1,000 deposit</li>
+          <li><i class="fa fa-check ok"></i> 10% daily profit</li>
+          <li><i class="fa fa-check ok"></i> 14-day cycle</li>
+          <li><i class="fa fa-check ok"></i> Total ROI: 140%</li>
+          <li><i class="fa fa-check ok"></i> Instant withdrawals</li>
+          <li><i class="fa fa-check ok"></i> Priority support</li>
+        </ul>
+        <a href="auth.html#register" class="plan-btn">Start with Standard</a>
+      </div>
+      <div class="plan-card reveal">
+        <div class="plan-label">Premium</div>
+        <div class="plan-icon">👑</div>
+        <div class="plan-range">$5,000+</div>
+        <div class="plan-rate"><i class="fa fa-arrow-trend-up"></i> 15% Daily Return · 30 Days</div>
+        <ul class="plan-list">
+          <li><i class="fa fa-check ok"></i> Minimum $5,000 deposit</li>
+          <li><i class="fa fa-check ok"></i> 15% daily profit</li>
+          <li><i class="fa fa-check ok"></i> 30-day cycle</li>
+          <li><i class="fa fa-check ok"></i> Total ROI: 450%</li>
+          <li><i class="fa fa-check ok"></i> Instant withdrawals</li>
+          <li><i class="fa fa-check ok"></i> VIP dedicated manager</li>
+        </ul>
+        <a href="auth.html#register" class="plan-btn">Start with Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section dark" id="how">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center;">
+      <div>
+        <div class="tag reveal">How It Works</div>
+        <h2 class="section-title reveal">From Sign-Up to <em>Earnings</em> in Minutes</h2>
+        <p style="font-size:15px;color:var(--tx2);line-height:1.8;margin-bottom:36px;" class="reveal">No trading experience required. SwiftJS handles all the complexity — you just deposit, choose a plan, and watch your returns grow daily.</p>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <h3>Create Your Account</h3>
+              <p>Sign up in under 60 seconds with your name and email. No lengthy KYC required to get started.</p>
+            </div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step reveal">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <h3>Choose a Plan & Deposit</h3>
+              <p>Select your preferred investment plan and deposit using Bitcoin, USDT, Ethereum or any supported crypto.</p>
+            </div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step reveal">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <h3>Earn Daily Profits</h3>
+              <p>Your AI-powered portfolio starts earning immediately. Profits are credited to your wallet every 24 hours.</p>
+            </div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step reveal">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <h3>Withdraw Anytime</h3>
+              <p>Request a withdrawal at any time. Crypto withdrawals process within 1 hour, straight to your wallet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <!-- Profit Calculator -->
+        <div class="calc-box">
+          <div class="text-center" style="margin-bottom:28px;">
+            <div class="tag">Profit Calculator</div>
+            <h3 style="font-family:var(--font);font-size:22px;font-weight:800;color:#fff;margin-top:8px;">Estimate Your Returns</h3>
+          </div>
+          <div class="calc-row">
+            <div class="calc-group">
+              <label>Investment Amount ($)</label>
+              <input type="number" class="calc-input" id="calcAmt" value="1000" min="200" oninput="calcProfit()">
+            </div>
+            <div class="calc-group">
+              <label>Choose Plan</label>
+              <select class="calc-input" id="calcPlan" onchange="calcProfit()">
+                <option value="0.05,7">Starter – 5% / 7 Days</option>
+                <option value="0.10,14" selected>Standard – 10% / 14 Days</option>
+                <option value="0.15,30">Premium – 15% / 30 Days</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result">
+            <div class="calc-result-lbl">Total Return at Maturity</div>
+            <div class="calc-result-val" id="calcReturn">$2,400.00</div>
+            <div class="calc-result-sub">Daily profit: <strong id="calcDaily" style="color:var(--cyan);">$100.00</strong> &nbsp;·&nbsp; Duration: <strong id="calcDays" style="color:var(--cyan);">14 days</strong></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;margin-bottom:22px;">
+            <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r2);padding:14px;">
+              <div style="font-family:var(--font);font-size:22px;font-weight:800;color:var(--green);" id="calcProfit2">$1,400.00</div>
+              <div style="font-size:11px;color:var(--tx3);margin-top:3px;">Net Profit</div>
+            </div>
+            <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r2);padding:14px;">
+              <div style="font-family:var(--font);font-size:22px;font-weight:800;color:var(--gold);" id="calcROI">140%</div>
+              <div style="font-size:11px;color:var(--tx3);margin-top:3px;">Total ROI</div>
+            </div>
+          </div>
+          <a href="auth.html#register" class="btn-primary" style="display:flex;justify-content:center;"><i class="fa fa-rocket"></i> Invest Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="wrap">
+    <div class="text-center">
+      <div class="tag reveal">Testimonials</div>
+      <h2 class="section-title reveal">Trusted by <em>Investors Worldwide</em></h2>
+    </div>
+    <div class="testi-wrap reveal">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-ava" style="background:linear-gradient(135deg,#0052d4,#00c6ff);">S</div>
+            <div><div class="testi-name">Sarah K.</div><div class="testi-loc">🇬🇧 London, UK</div></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+          <p>"I was sceptical at first, but after my first withdrawal I was hooked. SwiftJS has completely changed how I think about passive income."</p>
+          <div class="testi-earned">Total earned: <strong>$18,400</strong> over 4 months</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-ava" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">M</div>
+            <div><div class="testi-name">Michael O.</div><div class="testi-loc">🇳🇬 Lagos, Nigeria</div></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+          <p>"The daily profits come in like clockwork. I started with the Standard plan and upgraded to Premium within 3 weeks. Phenomenal platform."</p>
+          <div class="testi-earned">Total earned: <strong>$44,750</strong> over 6 months</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-ava" style="background:linear-gradient(135deg,#f7971e,#ffd200);">J</div>
+            <div><div class="testi-name">Jennifer L.</div><div class="testi-loc">🇺🇸 New York, USA</div></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+          <p>"The referral programme alone earns me an extra $800 per month. My whole family is now investing through SwiftJS."</p>
+          <div class="testi-earned">Total earned: <strong>$29,200</strong> over 5 months</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-ava" style="background:linear-gradient(135deg,#11998e,#38ef7d);">A</div>
+            <div><div class="testi-name">Ahmed R.</div><div class="testi-loc">🇦🇪 Dubai, UAE</div></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+          <p>"Withdrawals are lightning fast. I've withdrawn over $50k to my BTC wallet with zero issues. SwiftJS is the real deal."</p>
+          <div class="testi-earned">Total earned: <strong>$62,100</strong> over 8 months</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-ava" style="background:linear-gradient(135deg,#ff5252,#f48fb1);">C</div>
+            <div><div class="testi-name">Clara B.</div><div class="testi-loc">🇩🇪 Berlin, Germany</div></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+          <p>"I've tried 6 investment platforms. SwiftJS is the only one that actually delivers. The AI trading system is genuinely impressive."</p>
+          <div class="testi-earned">Total earned: <strong>$11,350</strong> over 2 months</div>
+        </div>
+        <!-- Duplicate for loop -->
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-ava" style="background:linear-gradient(135deg,#0052d4,#00c6ff);">S</div>
+            <div><div class="testi-name">Sarah K.</div><div class="testi-loc">🇬🇧 London, UK</div></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+          <p>"I was sceptical at first, but after my first withdrawal I was hooked. SwiftJS has completely changed how I think about passive income."</p>
+          <div class="testi-earned">Total earned: <strong>$18,400</strong> over 4 months</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-ava" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">M</div>
+            <div><div class="testi-name">Michael O.</div><div class="testi-loc">🇳🇬 Lagos, Nigeria</div></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+          <p>"The daily profits come in like clockwork. I started with the Standard plan and upgraded to Premium within 3 weeks. Phenomenal platform."</p>
+          <div class="testi-earned">Total earned: <strong>$44,750</strong> over 6 months</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-dots" id="testiDots"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section alt" id="contact">
+  <div class="wrap">
+    <div class="text-center" style="margin-bottom:48px;">
+      <div class="tag reveal">Get In Touch</div>
+      <h2 class="section-title reveal">We're Here to <em>Help</em></h2>
+      <p class="section-sub reveal">Have questions about plans, deposits or withdrawals? Our team responds within 2 hours.</p>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-items reveal-l">
+        <div class="ci">
+          <div class="ci-icon"><i class="fa fa-envelope"></i></div>
+          <div><div class="ci-label">Email Support</div><div class="ci-val">support@swiftjs.io</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon"><i class="fab fa-telegram"></i></div>
+          <div><div class="ci-label">Telegram</div><div class="ci-val">@SwiftJSOfficial</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon"><i class="fab fa-whatsapp"></i></div>
+          <div><div class="ci-label">WhatsApp</div><div class="ci-val">+44 7700 900847</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon"><i class="fa fa-clock"></i></div>
+          <div><div class="ci-label">Response Time</div><div class="ci-val">Average: 47 minutes</div></div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(0,82,212,.15),rgba(0,198,255,.08));border:1px solid var(--border2);border-radius:var(--r3);padding:22px;text-align:center;">
+          <div style="font-size:36px;margin-bottom:8px;">🔒</div>
+          <div style="font-family:var(--font);font-size:16px;font-weight:800;color:#fff;margin-bottom:6px;">Your Funds are Safe</div>
+          <div style="font-size:13px;color:var(--tx2);line-height:1.7;">95% of investor funds are stored in cold wallets, making them inaccessible to online threats.</div>
+        </div>
+      </div>
+      <div class="contact-form reveal-r">
+        <h3 style="font-family:var(--font);font-size:20px;font-weight:800;color:#fff;margin-bottom:20px;">Send us a Message</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="f-group">
+            <label class="f-label">First Name</label>
+            <input type="text" class="f-input" placeholder="John">
+          </div>
+          <div class="f-group">
+            <label class="f-label">Last Name</label>
+            <input type="text" class="f-input" placeholder="Doe">
+          </div>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Email Address</label>
+          <input type="email" class="f-input" placeholder="you@email.com">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Subject</label>
+          <input type="text" class="f-input" placeholder="How can we help?">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Message</label>
+          <textarea class="f-input" rows="5" placeholder="Tell us more..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:4px;" onclick="contactSend(this)"><i class="fa fa-paper-plane"></i> Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Swift<span>JS</span></div>
+      <p>SwiftJS is a technology-driven investment platform that leverages artificial intelligence and algorithmic trading to deliver consistent daily returns across global financial markets.</p>
+      <div class="socials">
+        <a href="#" class="soc"><i class="fab fa-telegram"></i></a>
+        <a href="#" class="soc"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="soc"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="soc"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="auth.html">Create Account</a></li>
+        <li><a href="auth.html">Sign In</a></li>
+        <li><a href="#plans">Investment Plans</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="terms.html">Risk Disclosure</a></li>
+        <li><a href="privacy.html">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 SwiftJS Financial Technology Ltd. All rights reserved. &nbsp;·&nbsp; Registered in England & Wales &nbsp;·&nbsp; <strong style="color:var(--cyan);">Investment involves risk. Past performance is not indicative of future results.</strong></p>
+  </div>
+</footer>
+
+<!-- Notification popup -->
+<div class="mgm" id="mgm"><div class="mgm-ico"><i class="fa fa-circle-check"></i></div><div class="mgm-txt" id="mgm-txt"></div></div>
+
+<!-- Back to top -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa fa-arrow-up"></i></button>
+
+<script src="js/core.js"></script>
+<script>
+// ── HERO CANVAS PARTICLES ──
+(function(){
+  const c = document.getElementById('hero-canvas');
+  const ctx = c.getContext('2d');
+  let W, H, particles = [];
+  function resize(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  for(let i=0;i<90;i++) particles.push({
+    x:Math.random()*W, y:Math.random()*H,
+    vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4,
+    r:Math.random()*2+.5, a:Math.random()
+  });
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(0,198,255,${p.a*.5})`; ctx.fill();
+    });
+    particles.forEach((p,i)=> particles.slice(i+1).forEach(q=>{
+      const d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<120){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+        ctx.strokeStyle=`rgba(0,198,255,${.15*(1-d/120)})`; ctx.lineWidth=.6; ctx.stroke(); }
+    }));
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── NAVBAR ──
+const nav = document.getElementById('nav');
+const ham = document.getElementById('ham');
+const navMob = document.getElementById('navMob');
+window.addEventListener('scroll',()=>{ nav.classList.toggle('solid', scrollY>20); document.getElementById('btt').classList.toggle('vis', scrollY>300); });
+ham.addEventListener('click',()=>{ ham.classList.toggle('open'); navMob.classList.toggle('open'); });
+
+// ── SMOOTH ANCHOR ──
+document.querySelectorAll('a[href^="#"]').forEach(a=>{ a.addEventListener('click',e=>{ const t=document.querySelector(a.getAttribute('href')); if(t){e.preventDefault(); t.scrollIntoView({behavior:'smooth'});} }); });
+
+// ── REVEAL ──
+const obs = new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); }),{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+
+// ── TICKER ──
+(function(){
+  const assets = [
+    {sym:'BTC/USD',price:67842.50,chg:2.34},
+    {sym:'ETH/USD',price:3521.80,chg:1.87},
+    {sym:'BNB/USD',price:612.40,chg:3.11},
+    {sym:'SOL/USD',price:182.60,chg:4.52},
+    {sym:'XRP/USD',price:0.6842,chg:-1.23},
+    {sym:'DOGE/USD',price:0.1642,chg:6.78},
+    {sym:'ADA/USD',price:0.4821,chg:2.05},
+    {sym:'MATIC/USD',price:0.8940,chg:-0.87},
+    {sym:'AVAX/USD',price:41.20,chg:3.44},
+    {sym:'EUR/USD',price:1.0842,chg:0.12},
+    {sym:'GBP/USD',price:1.2734,chg:-0.08},
+    {sym:'XAU/USD',price:2342.80,chg:0.54},
+  ];
+  const build = assets.map(a=>`
+    <div class="ticker-item">
+      <strong>${a.sym}</strong>
+      <span>$${a.price.toLocaleString()}</span>
+      <span class="${a.chg>=0?'up':'down'}">${a.chg>=0?'▲':'▼'} ${Math.abs(a.chg)}%</span>
+    </div>`).join('');
+  const el = document.getElementById('ticker');
+  el.innerHTML = build + build; // double for seamless loop
+})();
+
+// ── PROFIT CALCULATOR ──
+function calcProfit(){
+  const amt  = parseFloat(document.getElementById('calcAmt').value) || 0;
+  const vals = document.getElementById('calcPlan').value.split(',');
+  const rate = parseFloat(vals[0]), days = parseInt(vals[1]);
+  const daily  = amt * rate;
+  const profit = daily * days;
+  const total  = amt + profit;
+  const roi    = (profit / amt * 100).toFixed(0);
+  document.getElementById('calcReturn').textContent  = '$' + total.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('calcDaily').textContent   = '$' + daily.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('calcDays').textContent    = days + ' days';
+  document.getElementById('calcProfit2').textContent = '$' + profit.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('calcROI').textContent     = roi + '%';
+}
+
+// ── TESTIMONIALS ──
+(function(){
+  const track = document.getElementById('testiTrack');
+  const dotsEl = document.getElementById('testiDots');
+  const cards  = track.children.length / 2;
+  let cur = 0;
+  for(let i=0;i<cards;i++){
+    const d = document.createElement('button');
+    d.className='t-dot'+(i===0?' on':'');
+    d.onclick = ()=>goTo(i);
+    dotsEl.appendChild(d);
+  }
+  function goTo(i){
+    cur = i;
+    const w = track.children[0].offsetWidth + 20;
+    track.style.transform = `translateX(-${cur*w}px)`;
+    dotsEl.querySelectorAll('.t-dot').forEach((d,j)=>d.classList.toggle('on',j===i));
+  }
+  setInterval(()=>goTo((cur+1)%cards),4500);
+})();
+
+// ── NOTIFICATION POPUP ──
+(function(){
+  const msgs=[
+    {name:'Oliver B.', loc:'🇬🇧', amt:'$840'},
+    {name:'Grace N.', loc:'🇳🇬', amt:'$1,200'},
+    {name:'Marco D.', loc:'🇮🇹', amt:'$620'},
+    {name:'Priya K.', loc:'🇮🇳', amt:'$3,400'},
+    {name:'James W.', loc:'🇦🇺', amt:'$980'},
+    {name:'Fatima A.', loc:'🇦🇪', amt:'$5,100'},
+  ];
+  let i=0;
+  function show(){
+    const m=msgs[i%msgs.length];
+    const el=document.getElementById('mgm');
+    document.getElementById('mgm-txt').innerHTML=`${m.loc} <strong>${m.name}</strong> just earned <strong>${m.amt}</strong> in daily profits`;
+    el.style.display='block';
+    setTimeout(()=>{el.style.display='none';},5000);
+    i++;
+  }
+  setTimeout(()=>{ show(); setInterval(show, 12000); }, 3000);
+})();
+
+// ── CONTACT ──
+function contactSend(btn){
+  btn.disabled=true; btn.innerHTML='<i class="fa fa-spinner fa-spin"></i> Sending...';
+  setTimeout(()=>{ btn.innerHTML='<i class="fa fa-check"></i> Message Sent!'; btn.style.background='var(--g4)'; },1800);
+}
+
+// ── REDIRECT IF LOGGED IN ──
+if(DB.getSession()) {
+  const authLinks=document.querySelectorAll('[href="auth.html"],[href="auth.html#register"]');
+  authLinks.forEach(a=>{ a.href='dashboard.html'; if(a.textContent.includes('Get Started')) a.textContent='Go to Dashboard'; if(a.textContent.includes('Sign In')) a.textContent='Dashboard'; });
+}
+</script>
+</body>
+</html>

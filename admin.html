@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal – SwiftJS</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Admin specific overrides */
+    .sb-sec-lbl { color: var(--gold); }
+    .badge-admin { background: rgba(255, 214, 0, 0.15); color: var(--gold); }
+    .admin-stat-card { border-color: rgba(255, 214, 0, 0.2); }
+    .btn-action { padding: 5px 10px; font-size: 11px; border-radius: var(--r); font-weight: 700; display: inline-flex; align-items: center; gap: 4px; border: none; }
+    .btn-approve { background: var(--g4); color: #fff; }
+    .btn-reject { background: var(--g5); color: #fff; }
+    .config-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 960px) { .config-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <img src="swiftjs_logo.png" alt="SwiftJS">
+    <div class="sb-logo-text">Swift<span>JS</span></div>
+  </div>
+  <div class="sb-user">
+    <div class="sb-ava" style="background:var(--g3);">A</div>
+    <div><div class="sb-u-name">System Administrator</div><div class="sb-u-plan" style="color:var(--gold);">Admin Portal</div></div>
+    <div class="sb-dot" style="background:var(--gold); box-shadow:0 0 7px var(--gold);"></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-sec-lbl">Management</div>
+    <button class="sb-item active" data-sec="stats"><span class="sb-item-icon"><i class="fa fa-chart-pie"></i></span> Overview Stats</button>
+    <button class="sb-item" data-sec="users"><span class="sb-item-icon"><i class="fa fa-users"></i></span> User Directory</button>
+    <button class="sb-item" data-sec="transactions"><span class="sb-item-icon"><i class="fa fa-receipt"></i></span> Transactions Queue</button>
+    <button class="sb-item" data-sec="plans"><span class="sb-item-icon"><i class="fa fa-sliders"></i></span> Plan Config</button>
+
+    <div class="sb-sec-lbl">Exit</div>
+    <button class="sb-item sb-danger" onclick="Auth.logout()"><span class="sb-item-icon"><i class="fa fa-right-from-bracket"></i></span> Sign Out</button>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <button class="topbar-tog" id="togBtn"><i class="fa fa-bars"></i></button>
+    <div class="topbar-title" id="topbarTitle">Admin Overview</div>
+    <div style="margin-left:auto; font-size:12px; color:var(--gold); font-weight:700; background:rgba(255, 214, 0, 0.08); padding:5px 12px; border-radius:100px; border:1px solid rgba(255,214,0,0.2);">
+      <i class="fa fa-shield"></i> Secure Session
+    </div>
+  </header>
+
+  <div class="page-body">
+
+    <!-- ===== OVERVIEW STATS ===== -->
+    <section class="sec on" id="sec-stats">
+      <div class="ph">
+        <h1>Welcome Back, Administrator</h1>
+        <p>Real-time platform financial statistics and compliance review counters.</p>
+      </div>
+      
+      <div class="stats">
+        <div class="sc gold admin-stat-card"><div class="sc-icon" style="background:var(--g3);"><i class="fa fa-users"></i></div><div class="sc-lbl">Total Registered Users</div><div class="sc-val" id="st-users">0</div></div>
+        <div class="sc blue admin-stat-card"><div class="sc-icon" style="background:var(--g1);"><i class="fa fa-wallet"></i></div><div class="sc-lbl">Total User Balances</div><div class="sc-val" id="st-balance">$0.00</div></div>
+        <div class="sc green admin-stat-card"><div class="sc-icon" style="background:var(--g4);"><i class="fa fa-arrow-trend-up"></i></div><div class="sc-lbl">Total Active Deposits</div><div class="sc-val" id="st-deposits">$0.00</div></div>
+        <div class="sc purple admin-stat-card"><div class="sc-icon" style="background:var(--g2);"><i class="fa fa-clock"></i></div><div class="sc-lbl">Pending Actions</div><div class="sc-val" id="st-pending">0</div></div>
+      </div>
+
+      <div class="g2">
+        <div class="card">
+          <div class="card-hd"><div class="card-ttl">Quick Audit Summary</div></div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; padding-bottom:8px; border-bottom:1px solid var(--border);">
+              <span style="font-size:13px; color:var(--tx2);">Pending KYC Verification Requests</span>
+              <span style="font-weight:700; color:var(--orange);" id="aud-kyc">0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding-bottom:8px; border-bottom:1px solid var(--border);">
+              <span style="font-size:13px; color:var(--tx2);">Pending Deposit Confirmation Requests</span>
+              <span style="font-weight:700; color:var(--orange);" id="aud-dep">0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding-bottom:8px; border-bottom:1px solid var(--border);">
+              <span style="font-size:13px; color:var(--tx2);">System Reserves Insurance Pool</span>
+              <span style="font-weight:700; color:var(--green);">$248,500.00</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-ttl">Quick Navigation Links</div></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <button class="btn btn-p" onclick="nav('users')"><i class="fa fa-users"></i> Review Users</button>
+            <button class="btn btn-p" onclick="nav('transactions')"><i class="fa fa-receipt"></i> Audit Transactions</button>
+            <button class="btn btn-s" onclick="nav('plans')"><i class="fa fa-sliders"></i> Edit Interest Rates</button>
+            <button class="btn btn-s" onclick="window.open('index.html','_blank')"><i class="fa fa-house"></i> View Main Site</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== USER DIRECTORY ===== -->
+    <section class="sec" id="sec-users">
+      <div class="ph"><h1>User Directory</h1><p>Review KYC document submissions and manage investor roles.</p></div>
+      <div class="card">
+        <div style="overflow-x:auto;">
+          <table class="tbl">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Country</th><th>Balance</th><th>KYC Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="user-tbody"><!-- Rendered dynamically --></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRANSACTIONS QUEUE ===== -->
+    <section class="sec" id="sec-transactions">
+      <div class="ph"><h1>Transactions Queue</h1><p>Confirm user deposit allocations and audit system payouts.</p></div>
+      <div class="card">
+        <div style="overflow-x:auto;">
+          <table class="tbl">
+            <thead>
+              <tr><th>Date</th><th>Investor</th><th>Type</th><th>Description</th><th>Amount</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="trans-tbody"><!-- Rendered dynamically --></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLAN CONFIG ===== -->
+    <section class="sec" id="sec-plans">
+      <div class="ph"><h1>Investment Plan Configuration</h1><p>Modify minimum deposits, plan lengths, and daily ROI interest rates instantly.</p></div>
+      <div class="config-grid" id="plan-config-container"><!-- Rendered dynamically --></div>
+    </section>
+
+  </div><!-- /page-body -->
+</div><!-- /main -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="t-icon" id="t-icon"></span><span class="t-msg" id="t-msg"></span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script>
+  "use strict";
+
+  // Check admin session security
+  let currentUser;
+
+  async function init() {
+    const session = await DB.getSession();
+    if (!session) { window.location.href = 'auth.html'; return; }
+    currentUser = await DB.getUserById(session.user.id);
+    if (!currentUser || currentUser.role !== 'admin') { 
+      window.location.href = 'dashboard.html'; 
+      return; 
+    }
+    
+    // Initial trigger
+    await renderStats();
+  }
+
+  // Navigation Setup
+  const SECTIONS = ['stats', 'users', 'transactions', 'plans'];
+  const TITLES = { stats: 'Admin Overview', users: 'User Directory', transactions: 'Transactions Queue', plans: 'Plan Config' };
+
+  function nav(id) {
+    SECTIONS.forEach(s => {
+      document.getElementById('sec-' + s).classList.toggle('on', s === id);
+      document.querySelector(`.sb-item[data-sec="${s}"]`)?.classList.toggle('active', s === id);
+    });
+    document.getElementById('topbarTitle').textContent = TITLES[id] || id;
+    closeSidebar();
+    renderSection(id);
+  }
+
+  document.querySelectorAll('.sb-item[data-sec]').forEach(btn => {
+    btn.addEventListener('click', () => nav(btn.dataset.sec));
+  });
+
+  document.getElementById('togBtn').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('open');
+  });
+
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  async function renderSection(id) {
+    switch (id) {
+      case 'stats':        await renderStats(); break;
+      case 'users':        await renderUsers(); break;
+      case 'transactions': await renderTransactions(); break;
+      case 'plans':        await renderPlans(); break;
+    }
+  }
+
+  // ===== STATS PAGE =====
+  async function renderStats() {
+    const users = (await DB.getUsers()).filter(u => u.role !== 'admin');
+    document.getElementById('st-users').textContent = users.length;
+
+    let totalBalance = 0;
+    let totalInvested = 0;
+    
+    for (const u of users) {
+      const wallet = await DB.getWallet(u.id);
+      totalBalance += wallet.balance;
+      
+      const invs = (await DB.getInvestments(u.id)).filter(i => i.status === 'active');
+      totalInvested += invs.reduce((sum, inv) => sum + inv.amount, 0);
+    }
+
+    document.getElementById('st-balance').textContent = Utils.formatMoney(totalBalance);
+    document.getElementById('st-deposits').textContent = Utils.formatMoney(totalInvested);
+
+    // Count pending compliance requests
+    const pendingKYC = users.filter(u => u.kycStatus === 'pending').length;
+    document.getElementById('aud-kyc').textContent = pendingKYC;
+
+    // Count pending deposit confirmation requests
+    const globalTxs = await DB.getGlobalTransactions();
+    const pendingDeps = globalTxs.filter(t => t.type === 'deposit' && t.status === 'pending').length;
+    document.getElementById('aud-dep').textContent = pendingDeps;
+
+    document.getElementById('st-pending').textContent = pendingKYC + pendingDeps;
+  }
+
+  // ===== USERS DIRECTORY =====
+  async function renderUsers() {
+    const users = (await DB.getUsers()).filter(u => u.role !== 'admin');
+    const tbody = document.getElementById('user-tbody');
+    
+    if (users.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--tx3);">No investors registered yet.</td></tr>`;
+      return;
+    }
+
+    let rowsHTML = "";
+    for (const u of users) {
+      const wallet = await DB.getWallet(u.id);
+      let kycClass = u.kycStatus === 'verified' ? 'badge-dep' : u.kycStatus === 'pending' ? 'badge-pend' : 'badge-fail';
+      
+      let actions = '';
+      if (u.kycStatus === 'pending') {
+        actions = `
+          <button class="btn-action btn-approve" onclick="verifyKYC('${u.id}', 'verified')"><i class="fa fa-check"></i> Approve</button>
+          <button class="btn-action btn-reject" onclick="verifyKYC('${u.id}', 'rejected')"><i class="fa fa-xmark"></i> Reject</button>
+          <button class="btn-action" style="background:#0052d4; border-color:#0052d4; color:#fff;" onclick="viewDocs('${u.id}')"><i class="fa fa-eye"></i> View Docs</button>
+        `;
+      } else {
+        actions = `
+          <button class="btn-action" style="background:rgba(255,255,255,0.05); border-color:var(--border); color:var(--tx2);" onclick="viewDocs('${u.id}')"><i class="fa fa-eye"></i> View Docs</button>
+        `;
+      }
+
+      rowsHTML += `
+        <tr>
+          <td><strong>${u.firstName} ${u.lastName}</strong></td>
+          <td>${u.email}</td>
+          <td>${u.country || 'N/A'}</td>
+          <td><strong>${Utils.formatMoney(wallet.balance)}</strong></td>
+          <td><span class="badge ${kycClass}">${u.kycStatus.toUpperCase()}</span></td>
+          <td>${actions}</td>
+        </tr>
+      `;
+    }
+    tbody.innerHTML = rowsHTML;
+  }
+
+  async function verifyKYC(uid, status) {
+    await DB.updateUser(uid, { kycStatus: status });
+    await DB.addNotification(uid, {
+      type: status === 'verified' ? 'success' : 'error',
+      icon: status === 'verified' ? 'fa-id-card' : 'fa-triangle-exclamation',
+      title: status === 'verified' ? 'KYC Verification Approved! ✓' : 'KYC Verification Rejected',
+      body: status === 'verified' ? 'Your account identity limit has been elevated.' : 'Please upload clear copies of documents in Settings.'
+    });
+    Utils.toast(`User KYC status set to ${status}`, 'success');
+    await renderUsers();
+  }
+
+  // ===== TRANSACTIONS QUEUE =====
+  async function renderTransactions() {
+    const globalTxs = await DB.getGlobalTransactions();
+    const tbody = document.getElementById('trans-tbody');
+
+    if (globalTxs.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--tx3);">No transactions logged yet.</td></tr>`;
+      return;
+    }
+
+    let rowsHTML = "";
+    for (const t of globalTxs) {
+      const u = await DB.getUserById(t.userId);
+      const name = u ? `${u.firstName} ${u.lastName}` : 'System';
+      let statusClass = t.status === 'completed' ? 'badge-dep' : t.status === 'pending' ? 'badge-pend' : 'badge-fail';
+      
+      let actions = '';
+      if (t.status === 'pending') {
+        actions = `
+          <button class="btn-action btn-approve" onclick="approveTx('${t.id}')"><i class="fa fa-check"></i> Approve</button>
+          <button class="btn-action btn-reject" onclick="rejectTx('${t.id}')"><i class="fa fa-xmark"></i> Reject</button>
+        `;
+      } else {
+        actions = `<span style="font-size:12px; color:var(--tx3);">Audit Checked ✓</span>`;
+      }
+
+      rowsHTML += `
+        <tr>
+          <td>${Utils.formatDateTime(t.date)}</td>
+          <td><strong>${name}</strong></td>
+          <td><span class="badge badge-${t.type==='deposit'?'dep':t.type==='profit'?'pft':'wd'}">${t.type.toUpperCase()}</span></td>
+          <td>${t.description}</td>
+          <td><strong>${Utils.formatMoney(t.amount)}</strong></td>
+          <td><span class="badge ${statusClass}">${t.status.toUpperCase()}</span></td>
+          <td>${actions}</td>
+        </tr>
+      `;
+    }
+    tbody.innerHTML = rowsHTML;
+  }
+
+  async function approveTx(txId) {
+    const tx = await DB.updateGlobalTransactionStatus(txId, 'completed');
+    if (tx && tx.type === 'deposit') {
+      // Allocate the active investment for standard flow
+      const plan = PLANS.starter; // Fallback starter
+      const now = new Date();
+      const endDate = new Date(now.getTime() + plan.days * 86400000);
+      
+      await DB.addInvestment(tx.userId, {
+        plan: 'starter', planName: plan.name,
+        amount: tx.amount, dailyRate: plan.dailyRate, days: plan.days,
+        dailyProfit: tx.amount * plan.dailyRate,
+        totalReturn: tx.amount + tx.amount * plan.dailyRate * plan.days,
+        startDate: now.toISOString(), endDate: endDate.toISOString(),
+        crypto: tx.crypto, status: 'active', profitSynced: 0
+      });
+
+      const wallet = await DB.getWallet(tx.userId);
+      wallet.balance += tx.amount;
+      wallet.totalDeposited += tx.amount;
+      await DB.updateWallet(tx.userId, wallet);
+
+      await DB.addNotification(tx.userId, {
+        type: 'success', icon: 'fa-wallet',
+        title: 'Deposit Approved!',
+        body: `Your deposit of ${Utils.formatMoney(tx.amount)} has been confirmed on-chain.`
+      });
+    }
+    Utils.toast('Transaction approved successfully!', 'success');
+    await renderTransactions();
+  }
+
+  async function rejectTx(txId) {
+    const tx = await DB.updateGlobalTransactionStatus(txId, 'rejected');
+    if (tx) {
+      await DB.addNotification(tx.userId, {
+        type: 'error', icon: 'fa-triangle-exclamation',
+        title: 'Deposit Failed / Rejected',
+        body: `Your deposit request for ${Utils.formatMoney(tx.amount)} could not be validated.`
+      });
+    }
+    Utils.toast('Transaction request rejected', 'error');
+    await renderTransactions();
+  }
+
+  // ===== PLANS CONFIG =====
+  async function renderPlans() {
+    const container = document.getElementById('plan-config-container');
+    container.innerHTML = Object.values(PLANS).map(p => `
+      <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="f-sec-ttl" style="margin-bottom:0;"><i class="fa ${p.icon}" style="color:${p.color}; margin-right:7px;"></i>${p.name} Plan</div>
+        
+        <div class="f-g">
+          <label class="f-lbl">Daily Interest Rate (e.g. 0.05 = 5%)</label>
+          <input class="f-in no-ico" type="number" step="0.01" id="cfg-rate-${p.key}" value="${p.dailyRate}">
+        </div>
+
+        <div class="f-g">
+          <label class="f-lbl">Plan Cycle Duration (Days)</label>
+          <input class="f-in no-ico" type="number" id="cfg-days-${p.key}" value="${p.days}">
+        </div>
+
+        <div class="f-g">
+          <label class="f-lbl">Minimum Investment Amount ($)</label>
+          <input class="f-in no-ico" type="number" id="cfg-min-${p.key}" value="${p.min}">
+        </div>
+
+        <div class="f-g">
+          <label class="f-lbl">Maximum Investment Amount ($)</label>
+          <input class="f-in no-ico" type="number" id="cfg-max-${p.key}" value="${p.max}">
+        </div>
+
+        <button class="btn btn-p" onclick="savePlanConfig('${p.key}')"><i class="fa fa-save"></i> Save Plan Config</button>
+      </div>
+    `).join('');
+  }
+
+  async function savePlanConfig(key) {
+    // Standard plans saved dynamically
+    PLANS[key].dailyRate = parseFloat(document.getElementById(`cfg-rate-${key}`).value);
+    PLANS[key].days = parseInt(document.getElementById(`cfg-days-${key}`).value);
+    PLANS[key].min = parseInt(document.getElementById(`cfg-min-${key}`).value);
+    PLANS[key].max = parseInt(document.getElementById(`cfg-max-${key}`).value);
+
+    // Save configuration variables dynamically in the DB / LocalStorage configuration
+    const plansConfig = JSON.parse(localStorage.getItem('swiftjs_plans_config') || '{}');
+    plansConfig[key] = PLANS[key];
+    localStorage.setItem('swiftjs_plans_config', JSON.stringify(plansConfig));
+    
+    Utils.toast(`${PLANS[key].name} plan configuration saved! Refreshing...`, 'success');
+    setTimeout(() => { window.location.reload(); }, 1200);
+  }
+
+  // --- KYC VIEWER ---
+  async function viewDocs(userId) {
+    const user = await DB.getUserById(userId);
+    if (!user) return;
+    
+    const body = document.getElementById('kyc-modal-body');
+    const docUrl = user.kycDocumentUrl || 'https://via.placeholder.com/300x200?text=No+ID+Uploaded';
+    const selfieUrl = user.kycSelfieUrl || 'https://via.placeholder.com/300x200?text=No+Selfie+Uploaded';
+
+    body.innerHTML = `
+      <div>
+        <h4 style="color:var(--tx2); margin:0 0 8px 0; font-size:12px; text-transform:uppercase;">Government ID Photo</h4>
+        <div style="border:1px solid var(--border); border-radius:var(--r2); overflow:hidden; background:rgba(255,255,255,0.02); height:220px; display:flex; align-items:center; justify-content:center;">
+          <img src="${docUrl}" style="max-width:100%; max-height:100%; object-fit:contain;">
+        </div>
+      </div>
+      <div>
+        <h4 style="color:var(--tx2); margin:0 0 8px 0; font-size:12px; text-transform:uppercase;">Investor Selfie Photo</h4>
+        <div style="border:1px solid var(--border); border-radius:var(--r2); overflow:hidden; background:rgba(255,255,255,0.02); height:220px; display:flex; align-items:center; justify-content:center;">
+          <img src="${selfieUrl}" style="max-width:100%; max-height:100%; object-fit:contain;">
+        </div>
+      </div>
+    `;
+    
+    const modal = document.getElementById('kycModal');
+    modal.style.display = 'flex';
+  }
+
+  window.viewDocs = viewDocs;
+
+  function closeKycModal() {
+    document.getElementById('kycModal').style.display = 'none';
+  }
+
+  window.closeKycModal = closeKycModal;
+
+  // Boot
+  init();
+</script>
+
+<!-- ===== KYC DOCUMENT AUDIT MODAL ===== -->
+<div id="kycModal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(2,1,24,0.85); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:20px;">
+  <div style="background:#06082a; border:1px solid var(--border); border-radius:var(--r4); width:100%; max-width:680px; padding:24px; position:relative; box-shadow:0 24px 64px rgba(0,0,0,0.5);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-bottom:1px solid var(--border); padding-bottom:12px;">
+      <h2 style="margin:0; font-family:var(--font); color:#fff; font-size:18px;"><i class="fa fa-id-card" style="color:var(--cyan); margin-right:8px;"></i>Audit KYC Documents</h2>
+      <button onclick="closeKycModal()" style="background:none; border:none; color:var(--tx3); font-size:18px; cursor:pointer;"><i class="fa fa-xmark"></i></button>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;" id="kyc-modal-body">
+      <!-- Populated by JS -->
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--border); padding-top:14px;">
+      <button class="btn" onclick="closeKycModal()" style="margin:0; background:rgba(255,255,255,0.05); border-color:var(--border); color:var(--tx2);">Close</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

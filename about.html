@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – SwiftJS</title>
+  <meta name="description" content="Learn about SwiftJS – our mission, team, and commitment to helping investors grow wealth through smart crypto and forex trading.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .mission-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+    .mh-item { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r2); padding: 16px; font-size: 14px; color: var(--tx2); transition: var(--t); }
+    .mh-item:hover { border-color: var(--border2); color: #fff; }
+    .mh-item i { color: var(--cyan); font-size: 18px; flex-shrink: 0; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--r3); padding: 28px 20px; text-align: center; transition: var(--t); }
+    .stat-box:hover { border-color: var(--border2); box-shadow: var(--glow); transform: translateY(-3px); }
+    .stat-box-num { font-family: var(--font); font-size: 34px; font-weight: 900; background: var(--g1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-box-lbl { font-size: 13px; color: var(--tx3); margin-top: 5px; }
+    .value-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r3); padding: 38px 28px; transition: var(--t); }
+    .value-card:hover { border-color: var(--border2); transform: translateY(-6px); box-shadow: var(--shadow); }
+    .value-icon { width: 52px; height: 52px; border-radius: var(--r2); background: var(--g1); display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; margin-bottom: 18px; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .team-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r3); padding: 34px 24px; text-align: center; transition: var(--t); }
+    .team-card:hover { border-color: var(--border2); transform: translateY(-6px); box-shadow: var(--shadow); }
+    .team-avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-family: var(--font); font-size: 30px; font-weight: 800; color: #fff; }
+    .team-name { font-family: var(--font); font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .team-role { font-size: 13px; color: var(--cyan); margin-bottom: 12px; font-weight: 600; }
+    .team-bio { font-size: 13px; color: var(--tx2); line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav solid" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="swiftjs_logo.png" alt="SwiftJS">
+      <div class="nav-logo-text">Swift<span>JS</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#plans">Plans</a></li>
+      <li><a href="index.html#how">How It Works</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+    <div class="nav-auth">
+      <a href="auth.html" class="btn-out">Sign In</a>
+      <a href="auth.html#register" class="btn-in">Get Started</a>
+    </div>
+    <button class="hamburger" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mob" id="navMob">
+    <a href="index.html">Home</a>
+    <a href="index.html#plans">Plans</a>
+    <a href="index.html#how">How It Works</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <div class="nav-mob-auth">
+      <a href="auth.html" class="btn-out" style="flex:1;text-align:center;">Sign In</a>
+      <a href="auth.html#register" class="btn-in" style="flex:1;text-align:center;">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="tag" style="margin:0 auto 12px">Our Story</div>
+    <h1>About SwiftJS</h1>
+    <p>We are a team of seasoned quant traders, software developers, and financial experts committed to building the future of algorithmic investing.</p>
+  </div>
+</div>
+
+<!-- MISSION SECTION -->
+<section class="section" id="mission">
+  <div class="wrap">
+    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center;">
+      <div class="reveal-l">
+        <div class="tag">Our Mission</div>
+        <h2 class="section-title">Democratising Sophisticated <em>Wealth Growth</em></h2>
+        <p style="font-size:15px; color:var(--tx2); line-height:1.8; margin-bottom:18px;">SwiftJS was founded to bridge the gap between retail investors and institutional trading desks. For too long, high-frequency, algorithmically-backed portfolios were the exclusive domain of hedge funds and institutional banks.</p>
+        <p style="font-size:15px; color:var(--tx2); line-height:1.8;">By leveraging top-tier tech architecture, artificial intelligence, and deep-learning quant analytics, our platform helps over 12,000 active investors earn daily interest on autopilot.</p>
+        <div class="mission-highlights">
+          <div class="mh-item"><i class="fa fa-shield-halved"></i> Fully Encrypted & Safe</div>
+          <div class="mh-item"><i class="fa fa-globe"></i> Users in 140+ Countries</div>
+          <div class="mh-item"><i class="fa fa-users"></i> 12.8K+ Active Members</div>
+          <div class="mh-item"><i class="fa fa-award"></i> Verified Daily ROI</div>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div class="stat-box">
+            <div class="stat-box-num">$142M+</div>
+            <div class="stat-box-lbl">Total Paid Out</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-num">99.8%</div>
+            <div class="stat-box-lbl">Success Rate</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-num">12,847</div>
+            <div class="stat-box-lbl">Active Accounts</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-num">24/7</div>
+            <div class="stat-box-lbl">Support Availability</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES SECTION -->
+<section class="section alt" id="values">
+  <div class="wrap">
+    <div class="text-center">
+      <div class="tag reveal">Our Values</div>
+      <h2 class="section-title reveal">What Drives <em>SwiftJS</em></h2>
+      <p class="section-sub reveal">Our core guidelines shape our product, protect your capital, and guide our daily work.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="value-card reveal">
+        <div class="value-icon"><i class="fa fa-eye"></i></div>
+        <h3>Absolute Transparency</h3>
+        <p>No hidden fees, no fine print. You can view your real-time earnings, balances, and request instant withdrawals at any time.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon"><i class="fa fa-shield-halved"></i></div>
+        <h3>Security First</h3>
+        <p>We store 95% of user funds in cold storage, require 2FA, and implement custom transaction PINs to secure every account action.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon"><i class="fa fa-handshake"></i></div>
+        <h3>Consistency & trust</h3>
+        <p>Our trading algorithms are backtested with decades of market data to maintain steady returns even in highly volatile markets.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon"><i class="fa fa-lightbulb"></i></div>
+        <h3>Constant Innovation</h3>
+        <p>Our algorithms are continuously optimized to capture micro-arbitrage opportunities and trading profits across crypto/forex pairs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP TEAM -->
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="text-center">
+      <div class="tag reveal">Leadership</div>
+      <h2 class="section-title reveal">Meet the <em>Experts</em></h2>
+      <p class="section-sub reveal">Our team brings together leaders with backgrounds in algorithmic trading, computer science, and cybersecurity.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#0052d4,#00c6ff);">J</div>
+        <div class="team-name">James Crawford</div>
+        <div class="team-role">CEO & Co-Founder</div>
+        <div class="team-bio">Former Goldman Sachs quant analyst with 18+ years of derivatives and FX trading expertise.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">S</div>
+        <div class="team-name">Sarah Mitchell</div>
+        <div class="team-role">CTO & Co-Founder</div>
+        <div class="team-bio">MIT PhD in Computer Science. Built algorithmic models for elite crypto and forex hedge funds.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#11998e,#38ef7d);">D</div>
+        <div class="team-name">David Okafor</div>
+        <div class="team-role">Head of Algorithmic Trading</div>
+        <div class="team-bio">15-year veteran in blockchain architecture and global macro trading strategies.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#f7971e,#ffd200);">A</div>
+        <div class="team-name">Amara Singh</div>
+        <div class="team-role">Chief Risk Officer</div>
+        <div class="team-bio">Former JP Morgan risk modeling advisor. Ensures capital preservation via algorithmic guardrails.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section alt" style="text-align:center;">
+  <div class="wrap">
+    <div class="tag reveal">Get Started</div>
+    <h2 class="section-title reveal">Ready to Grow Your <em>Capital?</em></h2>
+    <p class="section-sub reveal">Join 12,847+ active investors earning automated returns with SwiftJS.</p>
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;" class="reveal">
+      <a href="auth.html#register" class="btn-primary"><i class="fa fa-rocket"></i> Create Free Account</a>
+      <a href="index.html#plans" class="btn-ghost">View Investment Plans</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Swift<span>JS</span></div>
+      <p>SwiftJS is a technology-driven investment platform that leverages artificial intelligence and algorithmic trading to deliver consistent daily returns across global financial markets.</p>
+      <div class="socials">
+        <a href="#" class="soc"><i class="fab fa-telegram"></i></a>
+        <a href="#" class="soc"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="soc"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="soc"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="auth.html">Create Account</a></li>
+        <li><a href="auth.html">Sign In</a></li>
+        <li><a href="index.html#plans">Investment Plans</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="terms.html">Risk Disclosure</a></li>
+        <li><a href="privacy.html">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 SwiftJS Financial Technology Ltd. All rights reserved. &nbsp;·&nbsp; Registered in England & Wales &nbsp;·&nbsp; <strong style="color:var(--cyan);">Investment involves risk. Past performance is not indicative of future results.</strong></p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa fa-arrow-up"></i></button>
+
+<script src="js/core.js"></script>
+<script>
+  // Navbar solid scroll triggers
+  const nav = document.getElementById('nav');
+  const ham = document.getElementById('ham');
+  const navMob = document.getElementById('navMob');
+  window.addEventListener('scroll',()=>{ nav.classList.toggle('solid', scrollY>20); document.getElementById('btt').classList.toggle('vis', scrollY>300); });
+  ham.addEventListener('click',()=>{ ham.classList.toggle('open'); navMob.classList.toggle('open'); });
+
+  // Scroll reveals
+  const obs = new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); }),{threshold:.12});
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

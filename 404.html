@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 – Page Not Found | SwiftJS</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 50%, rgba(0,82,212,0.14) 0%, transparent 70%), var(--bg); text-align: center; padding: 40px 20px; position: relative; overflow: hidden; }
+    .err-wrap { position: relative; z-index: 1; max-width: 520px; }
+    .err-code { font-family: var(--font); font-size: clamp(100px, 20vw, 180px); font-weight: 900; line-height: 1; background: var(--g1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: -10px; }
+    .err-icon { font-size: 60px; margin-bottom: 16px; opacity: 0.6; }
+    .err-title { font-family: var(--font); font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .err-sub { font-size: 15px; color: var(--tx2); margin-bottom: 36px; line-height: 1.7; }
+    .err-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="err-wrap">
+    <div class="err-code">404</div>
+    <div class="err-icon">🔭</div>
+    <div class="err-title">Page Not Found</div>
+    <div class="err-sub">The page you're looking for doesn't exist or has been moved. Let's get you back on track.</div>
+    <div class="err-btns">
+      <a href="index.html" class="btn-primary"><i class="fa fa-house"></i> Go Home</a>
+      <a href="auth.html#register" class="btn-ghost"><i class="fa fa-chart-line"></i> Start Investing</a>
+    </div>
+  </div>
+</body>
+</html>
